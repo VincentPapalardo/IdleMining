@@ -43,14 +43,15 @@
   "row": {
     "level": "niv. {{value, number}}",
     "upgrade": "Améliorer : {{name}}",
-    "unlockAt": "à {{value, short}} écus gagnés"
+    "unlockAt": "à {{value, short}} écus gagnés",
+    "gain": "+{{value, rate}}/s"
   },
   "mine": {
     "harvest": "Récolter : {{name}}",
-    "locked": "Verrouillé : {{name}}"
+    "locked": "Verrouillé : {{name}}",
+    "doubles": "×2 au niv. {{level, number}}"
   },
   "forge": {
-    "gain": "+{{value, rate}}/s",
     "sell_zero": "Rien à vendre",
     "sell_one": "Vendre {{count, short}} arme",
     "sell_other": "Vendre {{count, short}} armes",
