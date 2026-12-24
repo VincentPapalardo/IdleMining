@@ -1,0 +1,12 @@
+{
+  "name": "@forge/tools",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@forge/game": "workspace:*",
+    "pngjs": "^7.0.0"
+  },
+  "devDependencies": {
+    "@types/pngjs": "^6.0.5"
+  }
+}

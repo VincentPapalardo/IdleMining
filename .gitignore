@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.yarn/*
+!.yarn/releases
+.env.local
+playwright-report/
+test-results/
+supabase/functions/_shared/game.js

@@ -1,0 +1,30 @@
+{
+  "$schema": "./node_modules/@biomejs/biome/configuration_schema.json",
+  "vcs": { "enabled": true, "clientKind": "git", "useIgnoreFile": true },
+  "files": { "includes": ["**", "!.yarn", "!**/*.md", "!apps/client/src/generated"] },
+  "formatter": { "indentStyle": "space", "lineWidth": 100 },
+  "javascript": { "formatter": { "quoteStyle": "single", "semicolons": "asNeeded" } },
+  "plugins": [
+    { "path": "./tools/biome/deterministic-game.grit", "includes": ["packages/game/src/**"] }
+  ],
+  "overrides": [
+    {
+      "includes": ["packages/game/src/**"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedGlobals": {
+              "level": "error",
+              "options": {
+                "deniedGlobals": {
+                  "Date": "Le moteur ne lit jamais l'horloge : le temps arrive en ticks.",
+                  "performance": "Le moteur ne lit jamais l'horloge : le temps arrive en ticks."
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}
