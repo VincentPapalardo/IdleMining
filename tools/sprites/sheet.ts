@@ -1,60 +1,46 @@
-import { existsSync, readdirSync, readFileSync } from 'node:fs'
+import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { PNG } from 'pngjs'
 
-const SIZE = 32
-const COLUMNS = 8
-const MAX_COLORS = 32
-const TRANSPARENT = '.'
+/** Huit sprites de 32 px, ou les quatre images du foyer de la scène. */
+const SHEET_WIDTH = 256
 
-type Palette = Record<string, string>
+type Manifest = { sprites: Record<string, unknown>; special: Record<string, unknown> }
 
-export function parseGrid(name: string, text: string, palette: Palette): PNG {
-  const rows = text.trimEnd().split(/\r?\n/)
-  if (rows.length !== SIZE || rows.some((row) => row.length !== SIZE)) {
-    throw new Error(`${name}: a grid must be ${SIZE} lines of ${SIZE} characters`)
-  }
-  const png = new PNG({ width: SIZE, height: SIZE })
-  png.data.fill(0)
-  for (const [i, char] of [...rows.join('')].entries()) {
-    if (char === TRANSPARENT) continue
-    const color = palette[char]
-    if (!color) throw new Error(`${name}: "${char}" is not in the palette`)
-    png.data.writeUInt32BE(Number.parseInt(`${color.slice(1)}ff`, 16), i * 4)
-  }
-  return png
-}
-
-/** Lit les sources dans `dir` et renvoie la planche et son index TypeScript, sans rien écrire. */
+/**
+ * Range les PNG de `overrides/` de gauche à droite, ligne par ligne, dans l'ordre de `sprites.json`.
+ * Renvoie la planche et son index TypeScript, sans rien écrire. `yarn sprites:check` contrôle les PNG.
+ */
 export function buildSheet(dir: string): { sheet: PNG; index: string } {
-  const palette: Palette = JSON.parse(readFileSync(join(dir, 'palette.json'), 'utf8'))
-  if (Object.keys(palette).length > MAX_COLORS) throw new Error(`palette: ${MAX_COLORS} colors max`)
+  const manifest: Manifest = JSON.parse(readFileSync(join(dir, 'sprites.json'), 'utf8'))
+  const names = [...Object.keys(manifest.sprites), ...Object.keys(manifest.special)]
 
-  const list = (folder: string, ext: string) =>
-    readdirSync(join(dir, folder)).flatMap((f) =>
-      f.endsWith(ext) ? [f.slice(0, -ext.length)] : [],
-    )
-  const names = [...new Set([...list('grids', '.txt'), ...list('overrides', '.png')])].sort()
-
-  const height = Math.ceil(names.length / COLUMNS) * SIZE
-  const sheet = new PNG({ width: COLUMNS * SIZE, height })
-  sheet.data.fill(0)
-  const entries = names.map((name, i) => {
-    const override = join(dir, 'overrides', `${name}.png`)
-    const sprite = existsSync(override)
-      ? PNG.sync.read(readFileSync(override))
-      : parseGrid(name, readFileSync(join(dir, 'grids', `${name}.txt`), 'utf8'), palette)
-    if (sprite.width !== SIZE || sprite.height !== SIZE) {
-      throw new Error(`${name}: an override must be ${SIZE} × ${SIZE} pixels`)
+  let x = 0
+  let y = 0
+  let rowHeight = 0
+  const placed = names.map((name) => {
+    const png = PNG.sync.read(readFileSync(join(dir, 'overrides', `${name}.png`)))
+    if (x + png.width > SHEET_WIDTH) {
+      x = 0
+      y += rowHeight
+      rowHeight = 0
     }
-    const x = (i % COLUMNS) * SIZE
-    const y = Math.floor(i / COLUMNS) * SIZE
-    PNG.bitblt(sprite, sheet, 0, 0, SIZE, SIZE, x, y)
-    return `  '${name}': { x: ${x}, y: ${y} },\n`
+    const spot = { name, png, x, y }
+    x += png.width
+    rowHeight = Math.max(rowHeight, png.height)
+    return spot
   })
 
+  const sheet = new PNG({ width: SHEET_WIDTH, height: y + rowHeight })
+  sheet.data.fill(0)
+  for (const { png, x, y } of placed) PNG.bitblt(png, sheet, 0, 0, png.width, png.height, x, y)
+
+  const entries = placed.map(
+    ({ name, png, x, y }) =>
+      `  ${name}: { x: ${x}, y: ${y}, width: ${png.width}, height: ${png.height} },\n`,
+  )
   const index = `// Généré par \`yarn sprites\`, ne pas modifier.
-export const SHEET = { width: ${sheet.width}, height: ${sheet.height} } as const
+export const SHEET_WIDTH = ${SHEET_WIDTH}
 export const SPRITES = {
 ${entries.join('')}} as const
 export type SpriteName = keyof typeof SPRITES
