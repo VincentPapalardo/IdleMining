@@ -1,0 +1,28 @@
+language js
+
+// Le client et le serveur doivent obtenir le même résultat au bit près (voir CLAUDE.md).
+or {
+  `$a ** $b` as $match where {
+    register_diagnostic(span=$match, message="`**` varie selon le moteur JS : utilise une table de multiplications successives.")
+  },
+  // Le motif `$a **= $b` n'est pas accepté par Biome 2.6, d'où l'expression régulière.
+  JsAssignmentExpression() as $match where {
+    $match <: r"[^=]*\*\*=.*",
+    register_diagnostic(span=$match, message="`**=` varie selon le moteur JS : utilise une table de multiplications successives.")
+  },
+  `Math.$method` as $match where {
+    $method <: not or {
+      `sqrt`,
+      `imul`,
+      `floor`,
+      `ceil`,
+      `round`,
+      `trunc`,
+      `min`,
+      `max`,
+      `abs`,
+      `sign`
+    },
+    register_diagnostic(span=$match, message="Fonction Math interdite ici : résultat aléatoire ou variable selon le moteur JS.")
+  }
+}
