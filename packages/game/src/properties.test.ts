@@ -9,6 +9,7 @@ import {
   createInitialState,
   type GameState,
   InvalidActionError,
+  restoreState,
 } from './index.ts'
 
 const material = fc.constantFrom(...MATERIAL_IDS)
@@ -73,6 +74,7 @@ test('state survives a JSON round trip', () => {
   fc.assert(
     fc.property(reachable, (state) => {
       expect(JSON.parse(JSON.stringify(state))).toStrictEqual(state)
+      expect(restoreState(JSON.parse(JSON.stringify(state)))).toStrictEqual(state)
     }),
   )
 })

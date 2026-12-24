@@ -3,6 +3,9 @@ import { mineRate } from './economy.ts'
 import { addStock, advanceBatch, sellInventory, tryStartBatch } from './forge.ts'
 import { type Draft, type GameState, toDraft } from './state.ts'
 
+/** Au plus 24 h de progression pour une absence, sur l'appareil comme sur le serveur. */
+export const MAX_CATCH_UP_TICKS = 86_400
+
 export function advance(state: GameState, ticks: number): GameState {
   if (!Number.isSafeInteger(ticks) || ticks < 0) {
     throw new RangeError(`ticks must be a non-negative integer, got ${ticks}`)
