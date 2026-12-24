@@ -1,0 +1,99 @@
+.frame {
+  display: flex;
+  justify-content: center;
+  overflow: hidden;
+  border-bottom: var(--px) solid var(--ink);
+}
+
+.scene {
+  position: relative;
+  flex: none;
+  width: calc(180 * var(--px));
+  height: calc(110 * var(--px));
+}
+
+.layer {
+  position: absolute;
+  left: calc(var(--x) * var(--px));
+  top: calc(var(--y) * var(--px));
+}
+
+.fire {
+  animation: fire 520ms step-end infinite;
+}
+
+.smith {
+  animation: smith 1060ms step-end infinite;
+}
+
+.spark {
+  width: calc(2 * var(--px));
+  height: var(--px);
+  opacity: 0;
+  animation: spark 1060ms step-end infinite;
+}
+
+@keyframes fire {
+  0% {
+    background-position: var(--frame-0);
+  }
+  25% {
+    background-position: var(--frame-1);
+  }
+  50% {
+    background-position: var(--frame-2);
+  }
+  75% {
+    background-position: var(--frame-3);
+  }
+}
+
+/* Images de 650, 80, 130 et 200 ms : début à 0, 650, 730 et 860 ms sur 1060. */
+@keyframes smith {
+  0% {
+    background-position: var(--frame-0);
+  }
+  61.321% {
+    background-position: var(--frame-1);
+  }
+  68.868% {
+    background-position: var(--frame-2);
+  }
+  81.132% {
+    background-position: var(--frame-3);
+  }
+}
+
+/* De l'impact (730 ms) à 1030 ms, une position toutes les 100 ms. */
+@keyframes spark {
+  0% {
+    opacity: 0;
+  }
+  68.868% {
+    opacity: 1;
+    background: var(--color);
+    transform: none;
+  }
+  78.302% {
+    opacity: 1;
+    background: #ff9a3c;
+    transform: translate(calc(var(--dx) * var(--px)), calc(var(--dy) * var(--px)));
+  }
+  87.736% {
+    opacity: 1;
+    background: #e2521f;
+    transform: translate(calc(2 * var(--dx) * var(--px)), calc(2 * var(--dy) * var(--px)));
+  }
+  97.17%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fire,
+  .smith,
+  .spark {
+    animation: none;
+  }
+}

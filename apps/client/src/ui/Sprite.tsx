@@ -1,22 +1,29 @@
-import sheetUrl from '../generated/sprites.png'
-import { SHEET, SPRITES, type SpriteName } from '../generated/sprites.ts'
+import { SHEET_WIDTH, SPRITES, type SpriteName } from '../generated/sprites.ts'
 import styles from './Sprite.module.css'
 
-const SIZE = 32
+type Props = {
+  name: SpriteName
+  /** Images d'une animation, lues par les `@keyframes` dans `--frame-0`, `--frame-1`, etc. */
+  frames?: readonly SpriteName[]
+  className?: string | undefined
+}
 
-/** Purement décoratif : le texte voisin porte l'information. `scale` doit rester entier. */
-export function Sprite({ name, scale }: { name: SpriteName; scale: 1 | 2 | 3 | 4 }) {
-  const { x, y } = SPRITES[name]
+const offset = (name: SpriteName) =>
+  `calc(${-SPRITES[name].x} * var(--px)) calc(${-SPRITES[name].y} * var(--px))`
+
+/** Purement décoratif : le texte voisin porte l'information. */
+export function Sprite({ name, frames = [], className = '' }: Props) {
+  const { width, height } = SPRITES[name]
   return (
     <span
       aria-hidden="true"
-      className={styles.sprite}
+      className={`${styles.sprite} ${className}`}
       style={{
-        width: SIZE * scale,
-        height: SIZE * scale,
-        backgroundImage: `url(${sheetUrl})`,
-        backgroundSize: `${SHEET.width * scale}px ${SHEET.height * scale}px`,
-        backgroundPosition: `${-x * scale}px ${-y * scale}px`,
+        '--width': width,
+        '--height': height,
+        '--sheet-width': SHEET_WIDTH,
+        '--offset': offset(name),
+        ...Object.fromEntries(frames.map((frame, i) => [`--frame-${i}`, offset(frame)])),
       }}
     />
   )

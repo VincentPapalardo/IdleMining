@@ -1,10 +1,57 @@
+/* Couleurs et rôles : docs/ART_DIRECTION.md, section Interface. */
 :root {
+  --ground: #1c1722;
+  --ink: #140d16;
+  --panel: #2f2838;
+  --panel-top: #4a3440;
+  --title: #f4cba0;
+  --muted: #9fb1c2;
+  --gain: #ffe07a;
+  --tab: #978a98;
+  --tab-active: #eda62f;
+  --buy: #bd6e1e;
+  --buy-top: #ffe07a;
+  --buy-border: #7c4018;
+
+  --text-large: 37.33px;
+  --text-small: 28px;
+
   color-scheme: dark;
-  font-family: system-ui, sans-serif;
-  background: #1a1c2c;
-  color: #f4f4f4;
+  background: var(--ground);
+  color: var(--title);
+  font-family: "Jersey 10", system-ui, sans-serif;
+  font-size: var(--text-large);
+  line-height: 1;
 }
 
-body {
+body,
+h2,
+p,
+ul {
   margin: 0;
+  padding: 0;
+  font: inherit;
+  list-style: none;
+}
+
+button {
+  border: 0;
+  padding: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+}
+
+/* Lu par les lecteurs d'écran, invisible à l'écran. */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+:root[data-hidden] * {
+  animation-play-state: paused;
 }
