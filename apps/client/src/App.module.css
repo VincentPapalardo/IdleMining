@@ -1,0 +1,11 @@
+.app {
+  box-sizing: border-box;
+  max-width: 480px;
+  min-height: 100dvh;
+  margin: 0 auto;
+  padding: 16px;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  text-align: center;
+}
