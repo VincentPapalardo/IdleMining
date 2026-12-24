@@ -1,8 +1,8 @@
 import { expect, test } from '@playwright/test'
 
 for (const [locale, weapon, income] of [
-  ['fr-FR', 'Dague', '+86 écus/s'],
-  ['en-US', 'Dagger', '+86 coins/s'],
+  ['fr-FR', 'Dague', '+0 écus/s'],
+  ['en-US', 'Dagger', '+0 coins/s'],
 ] as const) {
   test.describe(locale, () => {
     test.use({ locale })

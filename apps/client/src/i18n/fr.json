@@ -1,6 +1,9 @@
 {
   "number": "{{value, number}}",
-  "rate": "{{value, number}}/s",
+  "short": "{{value, short}}",
+  "stock": "{{value, stock}}",
+  "price": "{{value, price}}",
+  "rate": "{{value, rate}}/s",
   "notice": {
     "elsewhere": {
       "title": "Partie ouverte ailleurs",
@@ -12,13 +15,13 @@
     },
     "saveFailed": "Sauvegarde impossible : ta progression récente sera perdue si tu fermes le jeu."
   },
-  "header": { "coins": "écus", "income": "+{{value, number}} écus/s" },
+  "header": { "coins": "écus", "income": "+{{value, short}} écus/s" },
   "tab": { "mine": "Mine", "forge": "Forge", "shop": "Boutique", "codex": "Registre" },
   "material": { "wood": "Bois", "iron": "Fer", "coal": "Charbon" },
   "weapon": { "dagger": "Dague", "axe": "Hache", "sword": "Épée" },
   "forge": {
     "level": "niv. {{value, number}}",
-    "gain": "+{{value, number}}/s",
+    "gain": "+{{value, rate}}/s",
     "upgrade": "Améliorer : {{weapon}}"
   }
 }
