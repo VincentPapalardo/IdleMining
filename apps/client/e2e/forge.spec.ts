@@ -148,3 +148,43 @@ test('large numbers stay inside their panel', async ({ page }) => {
   })
   expect(problems).toEqual([])
 })
+
+const twoSwords = {
+  ...rich,
+  stations: [
+    { weapon: 'sword' as const, batch: null },
+    { weapon: 'sword' as const, batch: null },
+  ],
+}
+const row = (page: Page, name: string) => page.getByRole('listitem').filter({ hasText: name })
+
+test('each station can make its own weapon', async ({ page }) => {
+  await openGame(page, twoSwords)
+  await expect(page.getByText('Arme pour tous les postes')).toBeVisible()
+  await button(page, 'Poste 2 : Épée').click()
+  await expect(page.getByText('Arme pour le poste 2')).toBeVisible()
+  await button(page, 'Hache').click()
+  await expect(button(page, 'Poste 1 : Épée')).toHaveAttribute('aria-pressed', 'false')
+  await expect(button(page, 'Poste 2 : Hache')).toHaveAttribute('aria-pressed', 'true')
+  // La recette suit le poste choisi.
+  await expect(row(page, 'Hache')).toContainText('charbon')
+  // Le poste 2 finit d'abord l'épée en cours s'il l'a commencée, puis chacun forge son arme.
+  await expect(row(page, 'Hache').getByRole('progressbar')).toHaveCount(1, { timeout: 12_000 })
+  await expect(row(page, 'Épée').getByRole('progressbar')).toHaveCount(1)
+})
+
+test('without a chosen station, a weapon goes to all of them', async ({ page }) => {
+  await openGame(page, twoSwords)
+  // Toucher deux fois un poste revient à tous les postes.
+  await button(page, 'Poste 2 : Épée').click()
+  await button(page, 'Poste 2 : Épée').click()
+  await button(page, 'Dague').click()
+  await expect(button(page, 'Poste 1 : Dague')).toBeVisible()
+  await expect(button(page, 'Poste 2 : Dague')).toBeVisible()
+})
+
+test('there is nothing to choose with a single station', async ({ page }) => {
+  await openGame(page, rich)
+  await expect(button(page, 'Épée')).toBeVisible()
+  await expect(button(page, /^Poste/)).toHaveCount(0)
+})

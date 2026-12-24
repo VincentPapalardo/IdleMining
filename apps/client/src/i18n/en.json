@@ -55,7 +55,11 @@
     "sell_zero": "Nothing to sell",
     "sell_one": "Sell {{count, short}} weapon",
     "sell_other": "Sell {{count, short}} weapons",
-    "progress": "Batch in progress"
+    "progress": "Batch in progress",
+    "station": "Station {{number}}: {{weapon}}",
+    "idle": "idle",
+    "forAllStations": "Weapon for all stations",
+    "forStation": "Weapon for station {{number}}"
   },
   "shop": {
     "hire": "Hire: {{name}}",

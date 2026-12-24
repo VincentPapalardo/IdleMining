@@ -1,17 +1,20 @@
 import { purchaseGain, recipeOf, WEAPONS, type WeaponId } from '@forge/game'
 import { useTranslation } from 'react-i18next'
 import { useShallow } from 'zustand/shallow'
-import { forgeEverywhere, useGame } from '../../game/index.ts'
+import { forgeWeapon, useGame } from '../../game/index.ts'
 import panels from '../../ui/panels.module.css'
 import { Level, UpgradeRow } from '../../ui/UpgradeRow.tsx'
 import styles from './ForgeScreen.module.css'
 
-export function WeaponRow({ id }: { id: WeaponId }) {
+/** `station` : le poste qui reçoit l'arme, ou `null` pour tous. */
+export function WeaponRow({ id, station }: { id: WeaponId; station: number | null }) {
   const { t } = useTranslation()
   const purchase = { kind: 'mastery', weapon: id } as const
   const level = useGame((game) => game.weapons[id].mastery)
   const gain = useGame((game) => purchaseGain(game, purchase))
-  const chosen = useGame((game) => game.stations.some(({ weapon }) => weapon === id))
+  const chosen = useGame((game) =>
+    game.stations.some(({ weapon }, i) => weapon === id && (station === null || station === i)),
+  )
   const name = t(`weapon.${id}`)
   return (
     <UpgradeRow
@@ -22,7 +25,7 @@ export function WeaponRow({ id }: { id: WeaponId }) {
           type="button"
           className={styles.pick}
           aria-pressed={chosen}
-          onClick={() => forgeEverywhere(id)}
+          onClick={() => forgeWeapon(id, station)}
         >
           {name}
         </button>

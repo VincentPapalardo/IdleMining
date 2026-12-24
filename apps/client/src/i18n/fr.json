@@ -55,7 +55,11 @@
     "sell_zero": "Rien à vendre",
     "sell_one": "Vendre {{count, short}} arme",
     "sell_other": "Vendre {{count, short}} armes",
-    "progress": "Fournée en cours"
+    "progress": "Fournée en cours",
+    "station": "Poste {{number}} : {{weapon}}",
+    "idle": "au repos",
+    "forAllStations": "Arme pour tous les postes",
+    "forStation": "Arme pour le poste {{number}}"
   },
   "shop": {
     "hire": "Engager : {{name}}",
