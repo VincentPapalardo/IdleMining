@@ -2,3 +2,4 @@
 *.png binary
 .yarn/releases/** -text linguist-vendored
 apps/client/src/generated/** linguist-generated
+packages/game/fixtures/** linguist-generated

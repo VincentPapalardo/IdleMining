@@ -13,7 +13,7 @@ export default defineConfig({
     { name: 'webkit', use: { browserName: 'webkit' } },
   ],
   webServer: {
-    command: `yarn build && yarn workspace @forge/client vite preview --port ${PORT} --strictPort`,
+    command: `yarn build:server && yarn build && yarn workspace @forge/client vite preview --port ${PORT} --strictPort`,
     port: PORT,
     reuseExistingServer: false,
   },
