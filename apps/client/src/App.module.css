@@ -53,3 +53,25 @@
   border-color: var(--tab-active);
   color: var(--gain);
 }
+
+.notice {
+  display: grid;
+  align-content: center;
+  gap: calc(6 * var(--px));
+  max-width: 320px;
+  min-height: 100dvh;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.notice p,
+.alert {
+  color: var(--muted);
+  font-size: var(--text-small);
+}
+
+.alert {
+  padding: calc(4 * var(--px));
+  background: var(--panel);
+  color: var(--title);
+}

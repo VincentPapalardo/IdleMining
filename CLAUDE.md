@@ -31,6 +31,7 @@ Le contenu du jeu (chiffres, armes, légendaires, mode second écran, décisions
 ```
 apps/client/        React + Vite, projets natifs android/ et ios/
   src/features/     un dossier par écran : mine, forge, shop, codex, settings
+  src/game/         partie en cours : chargement, boucle de temps, sauvegarde
   src/platform/     interfaces Storage, Ads, Purchases, Haptics + une implémentation par plateforme
   src/sync/         journal d'actions, synchronisation, résolution de conflits
 packages/game/      règles du jeu en TypeScript pur, partagées client et serveur

@@ -1,26 +1,22 @@
+import { MATERIAL_IDS, type MaterialId, mineRate, type WeaponId } from '@forge/game'
 import { useTranslation } from 'react-i18next'
+import { useGame } from '../../game/index.ts'
 import { Sprite } from '../../ui/Sprite.tsx'
 import { ForgeScene } from './ForgeScene.tsx'
 import styles from './ForgeScreen.module.css'
 
 export type ForgeView = {
-  materials: { id: 'wood' | 'iron' | 'coal'; stock: number; rate: number }[]
-  weapons: { id: 'dagger' | 'axe' | 'sword'; level: number; gain: number; cost: number }[]
+  weapons: { id: WeaponId; level: number; gain: number; cost: number }[]
 }
 
-export function ForgeScreen({ materials, weapons }: ForgeView) {
+export function ForgeScreen({ weapons }: ForgeView) {
   const { t } = useTranslation()
   return (
     <>
       <ForgeScene />
       <ul className={styles.materials}>
-        {materials.map(({ id, stock, rate }) => (
-          <li key={id} className={styles.material}>
-            <Sprite name={`mat_${id}`} />
-            <span className="sr-only">{t(`material.${id}`)}</span>
-            <span>{t('number', { value: stock })}</span>
-            <span className={styles.rate}>{t('rate', { value: rate })}</span>
-          </li>
+        {MATERIAL_IDS.map((id) => (
+          <Material key={id} id={id} />
         ))}
       </ul>
       <ul className={styles.weapons}>
@@ -45,5 +41,19 @@ export function ForgeScreen({ materials, weapons }: ForgeView) {
         ))}
       </ul>
     </>
+  )
+}
+
+function Material({ id }: { id: MaterialId }) {
+  const { t } = useTranslation()
+  const stock = useGame((game) => Math.floor(game.materials[id].stock))
+  const rate = useGame((game) => mineRate(id, game.materials[id].mineLevel))
+  return (
+    <li className={styles.material}>
+      <Sprite name={`mat_${id}`} />
+      <span className="sr-only">{t(`material.${id}`)}</span>
+      <span>{t('number', { value: stock })}</span>
+      <span className={styles.rate}>{t('rate', { value: rate })}</span>
+    </li>
   )
 }

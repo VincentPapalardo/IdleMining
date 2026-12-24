@@ -2,26 +2,39 @@ import { useTranslation } from 'react-i18next'
 import styles from './App.module.css'
 import { DEMO } from './demo.ts'
 import { ForgeScreen } from './features/forge/ForgeScreen.tsx'
+import { useGame, useSession } from './game/index.ts'
 import { Sprite } from './ui/Sprite.tsx'
 
 const TABS = ['mine', 'forge', 'shop', 'codex'] as const
 
 export function App() {
   const { t } = useTranslation()
+  const status = useSession((session) => session.status)
+  const saveFailed = useSession((session) => session.saveFailed)
+  if (status === 'loading') return null
+  if (status !== 'playing') {
+    return (
+      <main className={styles.notice}>
+        <h1>{t(`notice.${status}.title`)}</h1>
+        <p>{t(`notice.${status}.text`)}</p>
+      </main>
+    )
+  }
   return (
     <div className={styles.app}>
       <header className={styles.header}>
-        <p className={styles.coins}>
-          <Sprite name="ui_coin" />
-          <span className={styles.value}>{t('number', { value: DEMO.coins })}</span>
-          <span className="sr-only">{t('header.coins')}</span>
-        </p>
+        <Coins />
         <p className={`${styles.value} ${styles.income}`}>
           {t('header.income', { value: DEMO.income })}
         </p>
       </header>
       <main>
-        <ForgeScreen materials={DEMO.materials} weapons={DEMO.weapons} />
+        {saveFailed && (
+          <p role="alert" className={styles.alert}>
+            {t('notice.saveFailed')}
+          </p>
+        )}
+        <ForgeScreen weapons={DEMO.weapons} />
       </main>
       <nav className={styles.tabs}>
         {TABS.map((tab) => (
@@ -38,5 +51,17 @@ export function App() {
         ))}
       </nav>
     </div>
+  )
+}
+
+function Coins() {
+  const { t } = useTranslation()
+  const coins = useGame((game) => game.coins)
+  return (
+    <p className={styles.coins}>
+      <Sprite name="ui_coin" />
+      <span className={styles.value}>{t('number', { value: coins })}</span>
+      <span className="sr-only">{t('header.coins')}</span>
+    </p>
   )
 }
