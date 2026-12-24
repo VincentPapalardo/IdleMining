@@ -12,8 +12,9 @@ Le plaisir recherché est celui d'AdVenture Capitalist et de Cookie Clicker : vo
 
 - Débit d'une mine par seconde : `débit de base × niveau × multiplicateur de palier`.
 - Coût du niveau suivant : `coût de base × croissance ^ niveau actuel`. Le premier niveau coûte le coût de base.
+- Tous les coûts du jeu sont arrondis à l'écu : le prix affiché est toujours le prix payé.
 - Le multiplicateur de palier double aux niveaux 25, 50, 100, 200, 300 et 400.
-- Récolte manuelle : un clic donne `0,4 × (1 + 5 % × niveau de la mine)`. Elle reste toujours possible, mais n'est utile qu'au début.
+- Récolte manuelle : un clic donne `0,4 × (1 + 5 % × niveau de la mine)`. Elle reste toujours possible, mais n'est utile qu'au début. Au plus 10 clics par seconde, toutes mines réunies : le surplus est ignoré.
 
 | Matériau | id | Coût de base | Croissance | Débit de base | Débloqué à (écus gagnés au total) | Phase |
 |---|---|---|---|---|---|---|
@@ -28,6 +29,9 @@ Le plaisir recherché est celui d'AdVenture Capitalist et de Cookie Clicker : vo
 ## Armes
 
 Prix fixe, multiplié par la maîtrise et la qualité. Une fournée produit autant d'armes que le niveau de l'enclume, si les matériaux suivent.
+
+- Choisir une autre arme sur un poste n'annule pas la fournée en cours : le choix vaut pour la suivante.
+- Sans vendeur, un seul bouton vend tout le stock d'un coup.
 
 | Arme | id | Matériaux par arme | Durée | Prix de base | Débloquée à | Phase |
 |---|---|---|---|---|---|---|
@@ -49,7 +53,7 @@ Prix fixe, multiplié par la maîtrise et la qualité. Une fournée produit auta
 | Enclume | +1 arme par fournée | `400 × 1,9 ^ (niveau − 1)` |
 | Postes de forge 2, 3, 4 et 5 | Une fournée de plus en parallèle | 25 000, 5 M, 5 Md, 10 000 Md |
 | Vendeur | Vend automatiquement | 120 |
-| Apprenti | Relance automatiquement la forge | 300 |
+| Apprenti | Relance automatiquement la forge, dès qu'il y a de quoi forger une arme : il n'attend pas une fournée pleine | 300 |
 
 ## Qualités
 
