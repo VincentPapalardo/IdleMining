@@ -15,13 +15,41 @@
     },
     "saveFailed": "Sauvegarde impossible : ta progression récente sera perdue si tu fermes le jeu."
   },
-  "header": { "coins": "écus", "income": "+{{value, short}} écus/s" },
-  "tab": { "mine": "Mine", "forge": "Forge", "shop": "Boutique", "codex": "Registre" },
-  "material": { "wood": "Bois", "iron": "Fer", "coal": "Charbon" },
-  "weapon": { "dagger": "Dague", "axe": "Hache", "sword": "Épée" },
+  "header": {
+    "coins": "écus",
+    "income": "+{{value, short}} écus/s"
+  },
+  "tab": {
+    "mine": "Mine",
+    "forge": "Forge",
+    "shop": "Boutique",
+    "codex": "Registre"
+  },
+  "material": {
+    "wood": "Bois",
+    "iron": "Fer",
+    "coal": "Charbon"
+  },
+  "amount": {
+    "wood": "{{amount}} bois",
+    "iron": "{{amount}} fer",
+    "coal": "{{amount}} charbon"
+  },
+  "weapon": {
+    "dagger": "Dague",
+    "axe": "Hache",
+    "sword": "Épée"
+  },
   "forge": {
     "level": "niv. {{value, number}}",
     "gain": "+{{value, rate}}/s",
-    "upgrade": "Améliorer : {{weapon}}"
+    "upgrade": "Améliorer : {{weapon}}",
+    "harvest": "Récolter : {{name}}",
+    "locked": "Verrouillé : {{name}}",
+    "unlockAt": "à {{value, short}} écus gagnés",
+    "sell_zero": "Rien à vendre",
+    "sell_one": "Vendre {{count, short}} arme",
+    "sell_other": "Vendre {{count, short}} armes",
+    "progress": "Fournée en cours"
   }
 }

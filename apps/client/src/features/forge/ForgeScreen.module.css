@@ -26,6 +26,7 @@
   align-content: start;
   justify-items: end;
   box-sizing: border-box;
+  width: calc(100% - 2 * var(--px));
   height: calc(35 * var(--px));
   padding: 2px calc(2 * var(--px)) 0 0;
 }
@@ -36,10 +37,26 @@
   left: calc(-2 * var(--px));
 }
 
+/* Un long nombre passe devant le dessin s'il en touche le bord. */
+.material > :not(:first-child, :global(.sr-only)) {
+  position: relative;
+}
+
+/* Nombre abrégé, trop long en grande taille. */
+.long {
+  font-size: var(--text-small);
+  line-height: calc(18 * var(--px));
+}
+
 .rate {
   margin-top: -2px;
   color: var(--muted);
   font-size: var(--text-small);
+}
+
+/* Débit abrégé : il va jusqu'au bord du panneau, pour laisser voir le dessin. */
+.wide {
+  margin-right: calc(-2 * var(--px));
 }
 
 .weapons {
@@ -49,9 +66,10 @@
 }
 
 .weapon {
-  display: flex;
+  position: relative;
+  display: grid;
+  grid-template: calc(33 * var(--px)) / auto minmax(0, 1fr) auto;
   align-items: center;
-  height: calc(33 * var(--px));
 }
 
 .slot {
@@ -63,7 +81,6 @@
 
 .details {
   align-self: flex-start;
-  flex: 1;
   padding-left: calc(5 * var(--px));
 }
 
@@ -72,6 +89,7 @@
   gap: calc(2 * var(--px));
   margin-top: -4px;
   font-size: var(--text-small);
+  white-space: nowrap;
 }
 
 .level {
@@ -103,4 +121,69 @@
   position: absolute;
   inset: -4px;
   content: "";
+}
+
+.buy:disabled {
+  --edge: var(--ink);
+  border-top-color: var(--panel);
+  background: var(--ground);
+  color: var(--muted);
+}
+
+/* Le bouton réagit au doigt en s'enfonçant d'un pixel de sprite. */
+.material:active:enabled,
+.buy:active:enabled {
+  transform: translateY(var(--px));
+}
+
+.sell {
+  width: calc(100% - 10 * var(--px));
+  height: calc(22 * var(--px));
+  margin: 0 calc(5 * var(--px)) calc(4 * var(--px));
+  font-size: var(--text-small);
+}
+
+/* Toute la partie gauche de la ligne choisit l'arme, pas seulement son nom. */
+.pick::after {
+  position: absolute;
+  inset: 0 calc(59 * var(--px)) 0 0;
+  content: "";
+}
+
+.recipe {
+  grid-column: 1 / -1;
+  padding: 0 calc(4 * var(--px)) calc(5 * var(--px));
+  color: var(--muted);
+  font-size: var(--text-small);
+}
+
+.batches {
+  position: absolute;
+  inset: auto 0 0;
+  display: flex;
+  gap: var(--px);
+}
+
+.batch {
+  flex: 1;
+  height: calc(2 * var(--px));
+  background: var(--ink);
+}
+
+.batch > div {
+  height: 100%;
+  background: var(--tab-active);
+  transform: scaleX(var(--progress));
+  transform-origin: left;
+  transition: transform 1s steps(8);
+
+  @starting-style {
+    transform: scaleX(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .batch > div {
+    transition: none;
+  }
 }

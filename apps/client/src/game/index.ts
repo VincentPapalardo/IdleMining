@@ -1,4 +1,4 @@
-import type { GameState } from '@forge/game'
+import type { GameState, WeaponId } from '@forge/game'
 import { useStore } from 'zustand'
 import { whenAlone } from '../platform/single-tab.ts'
 import { webStorage } from '../platform/storage.ts'
@@ -7,6 +7,13 @@ import { createSession, type Session } from './session.ts'
 const { store, start, wake, save, dispatch } = createSession(webStorage)
 
 export { dispatch }
+
+/** Donne cette arme à forger à tous les postes. */
+export function forgeEverywhere(weapon: WeaponId): void {
+  store.getState().game?.stations.forEach((_, station) => {
+    dispatch({ type: 'forge', station, weapon })
+  })
+}
 
 /** Lancé une seule fois, hors de React : la partie dure autant que la page. */
 export function startGame(): void {
