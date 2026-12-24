@@ -35,3 +35,35 @@
     transition: none;
   }
 }
+
+.picker {
+  padding: 0 calc(4 * var(--px)) calc(3 * var(--px));
+  color: var(--muted);
+  font-size: var(--text-small);
+  text-align: center;
+}
+
+.stations {
+  display: flex;
+  justify-content: center;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.stations > li {
+  flex: 0 0 20%;
+}
+
+/* Comme les onglets : une barre au-dessus marque le poste choisi. */
+.station {
+  display: grid;
+  justify-content: center;
+  width: calc(100% - var(--px));
+  border-top: calc(2 * var(--px)) solid var(--ink);
+  background: var(--panel);
+}
+
+.station[aria-pressed="true"] {
+  border-color: var(--tab-active);
+}

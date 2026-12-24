@@ -8,10 +8,10 @@ const { store, start, wake, save, dispatch } = createSession(webStorage)
 
 export { dispatch }
 
-/** Donne cette arme à forger à tous les postes. */
-export function forgeEverywhere(weapon: WeaponId): void {
+/** Donne cette arme à forger à un poste, ou à tous si `target` est `null`. */
+export function forgeWeapon(weapon: WeaponId, target: number | null): void {
   store.getState().game?.stations.forEach((_, station) => {
-    dispatch({ type: 'forge', station, weapon })
+    if (target === null || target === station) dispatch({ type: 'forge', station, weapon })
   })
 }
 
