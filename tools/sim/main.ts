@@ -1,8 +1,8 @@
 import { advance, createInitialState } from '@forge/game'
 
-// Squelette : le robot joueur et les bornes de GAME_DESIGN.md arrivent en phase 1, avec le contenu.
+// Squelette : il manque le robot joueur et les bornes de GAME_DESIGN.md.
 const DAY = 86_400
-const state = advance(createInitialState(), DAY)
+const state = advance(createInitialState(1), DAY)
 console.log(
-  `${state.tick} ticks simulés. Aucune borne vérifiée : le jeu n'a pas encore de contenu.`,
+  `${state.tick} ticks simulés. Aucune borne vérifiée : le robot joueur n'est pas encore écrit.`,
 )
