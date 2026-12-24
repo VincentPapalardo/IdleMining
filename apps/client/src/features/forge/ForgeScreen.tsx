@@ -1,59 +1,66 @@
-import { MATERIAL_IDS, type MaterialId, mineRate, type WeaponId } from '@forge/game'
+import { inventoryValue, MATERIAL_IDS, MATERIALS, WEAPON_IDS, WEAPONS } from '@forge/game'
 import { useTranslation } from 'react-i18next'
-import { useGame } from '../../game/index.ts'
+import { dispatch, useGame } from '../../game/index.ts'
 import { Sprite } from '../../ui/Sprite.tsx'
 import { ForgeScene } from './ForgeScene.tsx'
 import styles from './ForgeScreen.module.css'
+import { MaterialCard } from './MaterialCard.tsx'
+import { LockedWeaponRow, WeaponRow } from './WeaponRow.tsx'
 
-export type ForgeView = {
-  weapons: { id: WeaponId; level: number; gain: number; cost: number }[]
+/** Contenus débloqués, plus le suivant comme objectif. `ids` est rangé par ordre de déblocage. */
+function useVisible<T extends string>(ids: T[], content: Record<T, { unlockAt: number }>) {
+  const unlocked = useGame(
+    ({ totalEarned }) => ids.filter((id) => totalEarned >= content[id].unlockAt).length,
+  )
+  return ids.slice(0, unlocked + 1).map((id, i) => ({ id, locked: i >= unlocked }))
 }
 
-export function ForgeScreen({ weapons }: ForgeView) {
-  const { t } = useTranslation()
+export function ForgeScreen() {
+  const materials = useVisible(MATERIAL_IDS, MATERIALS)
+  const weapons = useVisible(WEAPON_IDS, WEAPONS)
   return (
     <>
       <ForgeScene />
       <ul className={styles.materials}>
-        {MATERIAL_IDS.map((id) => (
-          <Material key={id} id={id} />
+        {materials.map(({ id, locked }) => (
+          <MaterialCard key={id} id={id} unlockAt={locked ? MATERIALS[id].unlockAt : null} />
         ))}
       </ul>
+      <SellButton />
       <ul className={styles.weapons}>
-        {weapons.map(({ id, level, gain, cost }) => (
-          <li key={id} className={styles.weapon}>
-            <div className={styles.slot}>
-              <Sprite name={`weapon_${id}`} />
-            </div>
-            <div className={styles.details}>
-              <h2>{t(`weapon.${id}`)}</h2>
-              <p className={styles.stats}>
-                <span className={styles.level}>{t('forge.level', { value: level })}</span>
-                <span className={styles.gain}>{t('forge.gain', { value: gain })}</span>
-              </p>
-            </div>
-            <button type="button" className={styles.buy}>
-              <span className="sr-only">{t('forge.upgrade', { weapon: t(`weapon.${id}`) })}</span>
-              <Sprite name="ui_coin" />
-              {t('number', { value: cost })}
-            </button>
-          </li>
-        ))}
+        {weapons.map(({ id, locked }) =>
+          locked ? <LockedWeaponRow key={id} id={id} /> : <WeaponRow key={id} id={id} />,
+        )}
       </ul>
     </>
   )
 }
 
-function Material({ id }: { id: MaterialId }) {
+/** Disparaît avec le vendeur, qui vend chaque fournée dès qu'elle est finie. */
+function SellButton() {
   const { t } = useTranslation()
-  const stock = useGame((game) => Math.floor(game.materials[id].stock))
-  const rate = useGame((game) => mineRate(id, game.materials[id].mineLevel))
+  const seller = useGame((game) => game.employees.seller)
+  const value = useGame(inventoryValue)
+  const count = useGame(({ weapons }) =>
+    Object.values(weapons)
+      .flatMap(({ inventory }) => Object.values(inventory))
+      .reduce((sum, quantity) => sum + quantity, 0),
+  )
+  if (seller) return null
   return (
-    <li className={styles.material}>
-      <Sprite name={`mat_${id}`} />
-      <span className="sr-only">{t(`material.${id}`)}</span>
-      <span>{t('number', { value: stock })}</span>
-      <span className={styles.rate}>{t('rate', { value: rate })}</span>
-    </li>
+    <button
+      type="button"
+      className={`${styles.buy} ${styles.sell}`}
+      disabled={count === 0}
+      onClick={() => dispatch({ type: 'sell' })}
+    >
+      {t('forge.sell', { count })}
+      {count > 0 && (
+        <>
+          <Sprite name="ui_coin" />
+          {t('short', { value })}
+        </>
+      )}
+    </button>
   )
 }

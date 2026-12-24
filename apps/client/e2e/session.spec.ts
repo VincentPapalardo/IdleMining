@@ -1,29 +1,16 @@
-import { createInitialState } from '@forge/game'
 import { expect, type Page, test } from '@playwright/test'
+import { mines, openBlankPage, openGame, openWithSave, SAVE_KEY } from './save.ts'
 
-const KEY = 'forge-idle.save'
 const HOUR = 3_600_000
 
 test.use({ locale: 'fr-FR' })
 
 /** Une mine de bois au niveau 1 (0,5 bois/s), quittée il y a une heure. */
-function openAfterOneHour(page: Page) {
-  const state = createInitialState(1)
-  const materials = { ...state.materials, wood: { stock: 0, mineLevel: 1 } }
-  const save = { savedAt: Date.now() - HOUR, state: { ...state, coins: 77, materials } }
-  return openWith(page, JSON.stringify(save))
-}
-
-async function openWith(page: Page, save: string) {
-  // La page d'erreur a la même origine que le jeu, mais ne le lance pas.
-  await page.route('**/seed', (route) => route.fulfill({ body: '' }))
-  await page.goto('/seed')
-  await page.evaluate(([key, value]) => localStorage.setItem(key, value), [KEY, save] as const)
-  await page.goto('/')
-}
+const openAfterOneHour = (page: Page) =>
+  openGame(page, { coins: 77, materials: mines(1, 0, 0) }, Date.now() - HOUR)
 
 const savedTick = (page: Page) =>
-  page.evaluate((key) => JSON.parse(localStorage.getItem(key) ?? '{}').state?.tick, KEY)
+  page.evaluate((key) => JSON.parse(localStorage.getItem(key) ?? '{}').state?.tick, SAVE_KEY)
 
 const wood = (page: Page) => page.getByRole('listitem').filter({ hasText: 'Bois' })
 const elsewhere = (page: Page) => page.getByRole('heading', { name: 'Partie ouverte ailleurs' })
@@ -42,7 +29,7 @@ test('leaving the page saves at once', async ({ page }) => {
   await expect(wood(page)).toContainText(/1\s80\d/)
   const before = await savedTick(page)
   await page.waitForTimeout(1_500)
-  await page.goto('/seed')
+  await openBlankPage(page)
   expect(await savedTick(page)).toBeGreaterThan(before)
 })
 
@@ -69,10 +56,10 @@ test('a page restored by the back button reloads the save', async ({ page }) => 
 })
 
 test('an unreadable save is announced and kept', async ({ page }) => {
-  await openWith(page, 'garbage')
+  await openWithSave(page, 'garbage')
   await expect(page.getByRole('heading', { name: 'Sauvegarde illisible' })).toBeVisible()
-  await page.goto('/seed')
-  expect(await page.evaluate((key) => localStorage.getItem(key), KEY)).toBe('garbage')
+  await openBlankPage(page)
+  expect(await page.evaluate((key) => localStorage.getItem(key), SAVE_KEY)).toBe('garbage')
 })
 
 test('the player is warned when saving is impossible', async ({ page }) => {

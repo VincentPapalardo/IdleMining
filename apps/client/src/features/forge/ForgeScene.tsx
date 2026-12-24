@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import { useGame } from '../../game/index.ts'
 import { Sprite } from '../../ui/Sprite.tsx'
 import styles from './ForgeScene.module.css'
 
@@ -23,6 +24,7 @@ function Layer({ x, y, children }: { x: number; y: number; children: ReactNode }
 
 /** Positions et ordre d'empilement : « Scène de la forge » dans docs/ART_DIRECTION.md. */
 export function ForgeScene() {
+  const working = useGame((game) => game.stations.some(({ batch }) => batch !== null))
   return (
     <div className={styles.frame} aria-hidden="true">
       <div className={styles.scene}>
@@ -44,17 +46,24 @@ export function ForgeScene() {
         <Layer x={57} y={84}>
           <Sprite name="scene_anvil" />
         </Layer>
-        <Layer x={67} y={81}>
-          <Sprite name="scene_hot_ingot" />
-        </Layer>
-        <Layer x={77} y={68}>
-          <Sprite name="forge_smith_0" frames={SMITH} className={styles.smith} />
-        </Layer>
-        {SPARKS.map(({ x, y, dx, dy, color }) => (
-          <Layer key={x} x={x} y={y}>
-            <div className={styles.spark} style={{ '--dx': dx, '--dy': dy, '--color': color }} />
+        {working && (
+          <Layer x={67} y={81}>
+            <Sprite name="scene_hot_ingot" />
           </Layer>
-        ))}
+        )}
+        <Layer x={77} y={68}>
+          <Sprite
+            name="forge_smith_0"
+            frames={SMITH}
+            className={working ? styles.smith : undefined}
+          />
+        </Layer>
+        {working &&
+          SPARKS.map(({ x, y, dx, dy, color }) => (
+            <Layer key={x} x={x} y={y}>
+              <div className={styles.spark} style={{ '--dx': dx, '--dy': dy, '--color': color }} />
+            </Layer>
+          ))}
       </div>
     </div>
   )

@@ -1,7 +1,6 @@
 import { incomePerSecond } from '@forge/game'
 import { useTranslation } from 'react-i18next'
 import styles from './App.module.css'
-import { DEMO } from './demo.ts'
 import { ForgeScreen } from './features/forge/ForgeScreen.tsx'
 import { useGame, useSession } from './game/index.ts'
 import { Sprite } from './ui/Sprite.tsx'
@@ -34,7 +33,7 @@ export function App() {
             {t('notice.saveFailed')}
           </p>
         )}
-        <ForgeScreen weapons={DEMO.weapons} />
+        <ForgeScreen />
       </main>
       <nav className={styles.tabs}>
         {TABS.map((tab) => (
