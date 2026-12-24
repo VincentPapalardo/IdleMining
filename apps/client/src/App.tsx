@@ -1,9 +1,11 @@
+import { incomePerSecond } from '@forge/game'
 import { useTranslation } from 'react-i18next'
 import styles from './App.module.css'
 import { DEMO } from './demo.ts'
 import { ForgeScreen } from './features/forge/ForgeScreen.tsx'
 import { useGame, useSession } from './game/index.ts'
 import { Sprite } from './ui/Sprite.tsx'
+import { useRisingNumber } from './ui/useRisingNumber.ts'
 
 const TABS = ['mine', 'forge', 'shop', 'codex'] as const
 
@@ -24,9 +26,7 @@ export function App() {
     <div className={styles.app}>
       <header className={styles.header}>
         <Coins />
-        <p className={`${styles.value} ${styles.income}`}>
-          {t('header.income', { value: DEMO.income })}
-        </p>
+        <Income />
       </header>
       <main>
         {saveFailed && (
@@ -56,12 +56,20 @@ export function App() {
 
 function Coins() {
   const { t } = useTranslation()
-  const coins = useGame((game) => game.coins)
+  const coins = useRisingNumber((game) => game.coins)
   return (
     <p className={styles.coins}>
       <Sprite name="ui_coin" />
-      <span className={styles.value}>{t('number', { value: coins })}</span>
+      <span className={styles.value}>{t('number', { value: Math.floor(coins) })}</span>
       <span className="sr-only">{t('header.coins')}</span>
     </p>
+  )
+}
+
+function Income() {
+  const { t } = useTranslation()
+  const income = useGame((game) => incomePerSecond(game))
+  return (
+    <p className={`${styles.value} ${styles.income}`}>{t('header.income', { value: income })}</p>
   )
 }

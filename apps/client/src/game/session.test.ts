@@ -1,4 +1,4 @@
-import { createInitialState, MAX_CATCH_UP_TICKS } from '@forge/game'
+import { createInitialState, InvalidActionError, MAX_CATCH_UP_TICKS } from '@forge/game'
 import { afterEach, beforeEach, expect, test, vi } from 'vitest'
 import { createSession } from './session.ts'
 
@@ -141,4 +141,21 @@ test('a failed save is reported until one succeeds', async () => {
   full = false
   await vi.advanceTimersByTimeAsync(5_000)
   expect(store.getState().saveFailed).toBe(false)
+})
+
+test('an action applies to the present, not to the last timer', async () => {
+  const { store, dispatch } = await startSession(memoryStorage())
+  vi.setSystemTime(NOW + 10_000)
+  dispatch({ type: 'mine', material: 'wood', clicks: 2 })
+  const { game, lastAdvance } = store.getState()
+  expect(game).toMatchObject({ tick: 10, materials: { wood: { stock: 0.8 } } })
+  // Les 10 secondes et le clic restent distincts, pour que l'écran montre le clic aussitôt.
+  expect(lastAdvance?.after).toMatchObject({ tick: 10, materials: { wood: { stock: 0 } } })
+})
+
+test('an impossible action is refused and changes nothing', async () => {
+  const { store, dispatch } = await startSession(memoryStorage())
+  const before = store.getState().game
+  expect(() => dispatch({ type: 'buy', purchase: { kind: 'seller' } })).toThrow(InvalidActionError)
+  expect(store.getState().game).toEqual(before)
 })

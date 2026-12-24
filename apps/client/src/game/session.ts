@@ -1,5 +1,7 @@
 import {
+  type Action,
   advance,
+  applyAction,
   createInitialState,
   type GameState,
   MAX_CATCH_UP_TICKS,
@@ -17,12 +19,19 @@ export type Session = {
   status: 'loading' | 'elsewhere' | 'unreadable' | 'playing'
   /** `null` tant que `status` ne vaut pas `playing` : c'est ce qui interdit toute écriture. */
   game: GameState | null
+  /** Dernier passage du temps. Distingue ce qu'il a rapporté de l'effet des actions du joueur. */
+  lastAdvance: { before: GameState; after: GameState } | null
   saveFailed: boolean
 }
 
 /** Partie en cours : la charge, la fait avancer avec l'horloge et la sauvegarde. */
 export function createSession(storage: Storage) {
-  const store = createStore<Session>(() => ({ status: 'loading', game: null, saveFailed: false }))
+  const store = createStore<Session>(() => ({
+    status: 'loading',
+    game: null,
+    lastAdvance: null,
+    saveFailed: false,
+  }))
   /** Instant du dernier tick joué. La fraction de seconde écoulée depuis n'est jamais perdue. */
   let lastTickAt = 0
   let savedTick = 0
@@ -55,9 +64,17 @@ export function createSession(storage: Storage) {
     if (!game) return
     const { ticks, at } = elapse(lastTickAt, Date.now())
     lastTickAt = at
-    const next = ticks > 0 ? advance(game, ticks) : game
-    store.setState({ game: next })
-    if (next.tick - savedTick >= TICKS_BETWEEN_SAVES) save()
+    if (ticks === 0) return
+    const after = advance(game, ticks)
+    store.setState({ game: after, lastAdvance: { before: game, after } })
+    if (after.tick - savedTick >= TICKS_BETWEEN_SAVES) save()
+  }
+
+  /** Rattrape d'abord le temps écoulé : l'action s'applique au présent, comme chez le serveur. */
+  function dispatch(action: Action): void {
+    wake()
+    const { game } = store.getState()
+    if (game) store.setState({ game: applyAction(game, action) })
   }
 
   function save(): void {
@@ -70,7 +87,7 @@ export function createSession(storage: Storage) {
     )
   }
 
-  return { store, start, wake, save }
+  return { store, start, wake, save, dispatch }
 }
 
 function newSave() {

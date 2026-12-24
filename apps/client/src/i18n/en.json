@@ -1,6 +1,9 @@
 {
   "number": "{{value, number}}",
-  "rate": "{{value, number}}/s",
+  "short": "{{value, short}}",
+  "stock": "{{value, stock}}",
+  "price": "{{value, price}}",
+  "rate": "{{value, rate}}/s",
   "notice": {
     "elsewhere": {
       "title": "Game open elsewhere",
@@ -12,13 +15,13 @@
     },
     "saveFailed": "Saving failed: your recent progress will be lost if you close the game."
   },
-  "header": { "coins": "coins", "income": "+{{value, number}} coins/s" },
+  "header": { "coins": "coins", "income": "+{{value, short}} coins/s" },
   "tab": { "mine": "Mine", "forge": "Forge", "shop": "Shop", "codex": "Codex" },
   "material": { "wood": "Wood", "iron": "Iron", "coal": "Coal" },
   "weapon": { "dagger": "Dagger", "axe": "Axe", "sword": "Sword" },
   "forge": {
     "level": "lvl {{value, number}}",
-    "gain": "+{{value, number}}/s",
+    "gain": "+{{value, rate}}/s",
     "upgrade": "Upgrade: {{weapon}}"
   }
 }

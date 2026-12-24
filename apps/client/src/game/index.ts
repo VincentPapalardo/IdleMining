@@ -4,7 +4,9 @@ import { whenAlone } from '../platform/single-tab.ts'
 import { webStorage } from '../platform/storage.ts'
 import { createSession, type Session } from './session.ts'
 
-const { store, start, wake, save } = createSession(webStorage)
+const { store, start, wake, save, dispatch } = createSession(webStorage)
+
+export { dispatch }
 
 /** Lancé une seule fois, hors de React : la partie dure autant que la page. */
 export function startGame(): void {
