@@ -54,6 +54,11 @@
   font-size: var(--text-small);
 }
 
+/* Débit abrégé : il va jusqu'au bord du panneau, pour laisser voir le dessin. */
+.wide {
+  margin-right: calc(-2 * var(--px));
+}
+
 .weapons {
   display: grid;
   gap: calc(2 * var(--px));

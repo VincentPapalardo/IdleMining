@@ -39,12 +39,13 @@ function Stock({ id }: { id: MaterialId }) {
   const rate = useGame((game) => mineRate(id, game.materials[id].mineLevel))
   // Un clic donne 0,4 : sans décimale, les premiers clics sembleraient sans effet.
   const shown = stock < 10 ? Math.floor(stock * 10) / 10 : Math.floor(stock)
+  const rateClass = rate < 1_000 ? styles.rate : `${styles.rate} ${styles.wide}`
   return (
     <>
       <span className={shown < 1_000 ? undefined : styles.long}>
         {t('stock', { value: shown })}
       </span>
-      <span className={styles.rate}>{t('rate', { value: rate })}</span>
+      <span className={rateClass}>{t('rate', { value: rate })}</span>
     </>
   )
 }

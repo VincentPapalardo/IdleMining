@@ -125,7 +125,10 @@ test('large numbers stay inside their panel', async ({ page }) => {
         const sprite = (card.firstElementChild as Element).getBoundingClientRect()
         const limit = sprite.left + (sprite.width * 25) / 32
         return [...card.querySelectorAll(':scope > span:not([aria-hidden], .sr-only)')]
-          .filter((text) => textBox(text).left < limit)
+          .filter((text) => {
+            const { left, right } = textBox(text)
+            return left < limit || right > card.getBoundingClientRect().right
+          })
           .map((text) => text.textContent)
       },
     )
