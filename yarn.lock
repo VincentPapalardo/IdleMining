@@ -169,6 +169,7 @@ __metadata:
     "@capacitor/cli": "npm:^9.2.0"
     "@capacitor/core": "npm:^9.2.0"
     "@fontsource/jersey-10": "npm:^5.0.0"
+    "@forge/game": "workspace:*"
     "@types/react": "npm:^19.3.0"
     "@types/react-dom": "npm:^19.3.0"
     "@vitejs/plugin-react": "npm:^6.0.0"
@@ -177,6 +178,7 @@ __metadata:
     react-dom: "npm:^19.3.0"
     react-i18next: "npm:^18.0.0"
     vite: "npm:^8.0.0"
+    zustand: "npm:^5.0.0"
   languageName: unknown
   linkType: soft
 
@@ -2255,5 +2257,26 @@ __metadata:
     buffer-crc32: "npm:~0.2.3"
     fd-slicer: "npm:~1.1.0"
   checksum: 10c0/f265002af7541b9ec3589a27f5fb8f11cf348b53cc15e2751272e3c062cd73f3e715bc72d43257de71bbaecae446c3f1b14af7559e8ab0261625375541816422
+  languageName: node
+  linkType: hard
+
+"zustand@npm:^5.0.0":
+  version: 5.1.1
+  resolution: "zustand@npm:5.1.1"
+  peerDependencies:
+    "@types/react": ">=18.0.0"
+    immer: ">=9.0.6"
+    react: ">=18.0.0"
+    use-sync-external-store: ">=1.2.0"
+  peerDependenciesMeta:
+    "@types/react":
+      optional: true
+    immer:
+      optional: true
+    react:
+      optional: true
+    use-sync-external-store:
+      optional: true
+  checksum: 10c0/6026a58603991e285957d1f9c3c5dbd114db2c80b6c6f18c22c0c28714b4055afe047493423b01f857e67bce32637c0d8d7bec75ad36c559c1b9dafa8114892f
   languageName: node
   linkType: hard

@@ -1,6 +1,17 @@
 {
   "number": "{{value, number}}",
   "rate": "{{value, number}}/s",
+  "notice": {
+    "elsewhere": {
+      "title": "Partie ouverte ailleurs",
+      "text": "Ta forge tourne déjà dans un autre onglet. Ferme-le pour continuer ici."
+    },
+    "unreadable": {
+      "title": "Sauvegarde illisible",
+      "text": "Rien n'a été effacé. Recharge la page pour réessayer."
+    },
+    "saveFailed": "Sauvegarde impossible : ta progression récente sera perdue si tu fermes le jeu."
+  },
   "header": { "coins": "écus", "income": "+{{value, number}} écus/s" },
   "tab": { "mine": "Mine", "forge": "Forge", "shop": "Boutique", "codex": "Registre" },
   "material": { "wood": "Bois", "iron": "Fer", "coal": "Charbon" },

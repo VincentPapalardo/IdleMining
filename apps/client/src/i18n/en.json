@@ -1,6 +1,17 @@
 {
   "number": "{{value, number}}",
   "rate": "{{value, number}}/s",
+  "notice": {
+    "elsewhere": {
+      "title": "Game open elsewhere",
+      "text": "Your forge is already running in another tab. Close it to continue here."
+    },
+    "unreadable": {
+      "title": "Unreadable save",
+      "text": "Nothing was erased. Reload the page to try again."
+    },
+    "saveFailed": "Saving failed: your recent progress will be lost if you close the game."
+  },
   "header": { "coins": "coins", "income": "+{{value, number}} coins/s" },
   "tab": { "mine": "Mine", "forge": "Forge", "shop": "Shop", "codex": "Codex" },
   "material": { "wood": "Wood", "iron": "Iron", "coal": "Coal" },
