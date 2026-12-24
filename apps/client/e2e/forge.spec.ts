@@ -1,3 +1,4 @@
+import { createInitialState, lastQuality, type QualityId } from '@forge/game'
 import { expect, type Page, test } from '@playwright/test'
 import { mines, openGame, pixelFontLoaded } from './save.ts'
 
@@ -188,3 +189,75 @@ test('there is nothing to choose with a single station', async ({ page }) => {
   await expect(button(page, 'Épée')).toBeVisible()
   await expect(button(page, /^Poste/)).toHaveCount(0)
 })
+
+/** Partie au repos dont la dernière fournée d'épées a la qualité voulue. */
+function afterSwords(quality: QualityId) {
+  const { weapons } = createInitialState(1)
+  for (let batchesStarted = 1; batchesStarted < 1_000; batchesStarted++) {
+    const changes = {
+      ...twoSwords,
+      employees: { seller: false, apprentice: false },
+      weapons: { ...weapons, sword: { ...weapons.sword, mastery: 124, batchesStarted } },
+    }
+    if (lastQuality({ ...createInitialState(1), ...changes }, 'sword') === quality) return changes
+  }
+  throw new Error(`no ${quality} sword`)
+}
+
+for (const { quality, name, dots, multiplier } of [
+  { quality: 'common', name: 'commune', dots: 1, multiplier: null },
+  { quality: 'fine', name: 'soignée', dots: 2, multiplier: '×1,5' },
+  { quality: 'rare', name: 'rare', dots: 3, multiplier: '×3' },
+  { quality: 'epic', name: 'épique', dots: 4, multiplier: '×8' },
+] as const) {
+  test(`a weapon shows that its last batch was ${quality}`, async ({ page }) => {
+    await openGame(page, afterSwords(quality))
+    const sword = row(page, 'Épée')
+    await expect(sword.getByText(`Dernière fournée : ${name}`)).toBeAttached()
+    // Le nombre de points distingue les qualités sans la couleur.
+    await expect(sword.locator('[data-quality] > span')).toHaveCount(dots)
+    if (multiplier) await expect(sword.getByText(multiplier, { exact: true })).toBeVisible()
+    else await expect(sword.getByText(/×/)).toHaveCount(0)
+    await expect(row(page, 'Dague').getByText('Dernière fournée')).toHaveCount(0)
+  })
+}
+
+test('the quality appears when the batch ends, not before', async ({ page }) => {
+  await openGame(page, {
+    materials: {
+      ...mines(0, 0, 0),
+      wood: { stock: 5, mineLevel: 0 },
+      iron: { stock: 5, mineLevel: 0 },
+    },
+  })
+  await button(page, 'Dague').click()
+  await expect(page.getByRole('progressbar')).toBeVisible()
+  await expect(page.getByText('Dernière fournée')).toHaveCount(0)
+  await expect(page.getByText('Dernière fournée')).toHaveCount(1)
+  await expect(page.getByRole('progressbar')).toHaveCount(0)
+})
+
+for (const locale of ['fr-FR', 'en-GB']) {
+  test.describe(locale, () => {
+    test.use({ locale })
+    test('the quality fits between the name and the buy button', async ({ page }) => {
+      await openGame(page, afterSwords('fine'))
+      const heading = page.getByRole('heading', { name: /Épée|Sword/ })
+      await expect(heading.getByText(/×1/)).toBeVisible()
+      await pixelFontLoaded(page)
+      const { lines, right, limit } = await heading.evaluate((element) => {
+        const range = document.createRange()
+        range.selectNodeContents(element)
+        const box = range.getBoundingClientRect()
+        const buy = element.closest('li')?.querySelector(':scope > button')
+        return {
+          lines: box.height / 37.33,
+          right: box.right,
+          limit: buy?.getBoundingClientRect().left,
+        }
+      })
+      expect(lines).toBeLessThan(1.5)
+      expect(right).toBeLessThan(limit ?? 0)
+    })
+  })
+}

@@ -1,6 +1,6 @@
 import type { MaterialId } from './content/materials.ts'
-import { QUALITY_IDS } from './content/qualities.ts'
-import { recipeOf, WEAPON_IDS, WEAPONS } from './content/weapons.ts'
+import { QUALITY_IDS, type QualityId } from './content/qualities.ts'
+import { recipeOf, WEAPON_IDS, WEAPONS, type WeaponId } from './content/weapons.ts'
 import { weaponPrice } from './economy.ts'
 import { drawQuality } from './random.ts'
 import type { Draft, GameState, Station } from './state.ts'
@@ -36,6 +36,17 @@ export function advanceBatch(state: Draft, station: Station): void {
   const quality = drawQuality(state.seed, batch.weapon, batch.number)
   state.weapons[batch.weapon].inventory[quality] += batch.quantity
   station.batch = null
+}
+
+/** Qualité de la dernière fournée terminée de cette arme, ou `null` s'il n'y en a pas encore. */
+export function lastQuality(state: GameState, weapon: WeaponId): QualityId | null {
+  const inProgress = new Set(
+    state.stations.flatMap(({ batch }) => (batch?.weapon === weapon ? [batch.number] : [])),
+  )
+  // Même durée pour toutes : les fournées d'une arme finissent dans l'ordre de leurs numéros.
+  let number = state.weapons[weapon].batchesStarted - 1
+  while (inProgress.has(number)) number--
+  return number < 0 ? null : drawQuality(state.seed, weapon, number)
 }
 
 export function inventoryValue(state: GameState): number {

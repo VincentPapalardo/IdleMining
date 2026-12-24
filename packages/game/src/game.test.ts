@@ -1,5 +1,13 @@
 import { expect, test } from 'vitest'
-import { type Action, advance, applyAction, createInitialState, type GameState } from './index.ts'
+import {
+  type Action,
+  advance,
+  applyAction,
+  createInitialState,
+  type GameState,
+  lastQuality,
+  QUALITY_IDS,
+} from './index.ts'
 
 const click = (material: 'wood' | 'iron' | 'coal', clicks: number): Action => ({
   type: 'mine',
@@ -135,6 +143,35 @@ test.each<[string, GameState, Action]>([
   ['a fractional number of clicks', start, click('wood', 1.5)],
 ])('%s is rejected', (_, state, action) => {
   expect(() => applyAction(state, action)).toThrow('Invalid action')
+})
+
+test('the last quality is the one that just entered the stock', () => {
+  let state = play(stocked, forge('dagger'))
+  // La fournée en cours a déjà son tirage : l'annoncer gâcherait la surprise.
+  expect(lastQuality(state, 'dagger')).toBeNull()
+  const seen = new Set<string | null>()
+  for (let i = 0; i < 200; i++) {
+    const before = state.weapons.dagger.inventory
+    state = play(state, 3)
+    const after = state.weapons.dagger.inventory
+    const made = QUALITY_IDS.find((id) => after[id] > before[id])
+    expect(lastQuality(state, 'dagger')).toBe(made)
+    seen.add(lastQuality(state, 'dagger'))
+    state = play(state, forge('dagger'))
+    expect(lastQuality(state, 'dagger')).toBe(made)
+  }
+  expect(seen.size).toBeGreaterThanOrEqual(3)
+  expect(lastQuality(state, 'axe')).toBeNull()
+})
+
+test('with several stations, the last quality ignores the batches still in progress', () => {
+  const twoStations = play(stocked, { type: 'buy', purchase: { kind: 'station' } })
+  const state = play(twoStations, forge('dagger'), 1, forge('dagger', 1), 2)
+  const made = QUALITY_IDS.find((id) => state.weapons.dagger.inventory[id] > 0)
+  expect(state.stations.map(({ batch }) => batch?.number)).toEqual([undefined, 1])
+  expect(lastQuality(state, 'dagger')).toBe(made)
+  // Vendre ne change pas ce qui a été forgé.
+  expect(lastQuality(play(state, sell), 'dagger')).toBe(made)
 })
 
 test('the order of actions never changes a draw', () => {

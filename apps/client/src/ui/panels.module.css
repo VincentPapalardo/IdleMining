@@ -73,6 +73,7 @@
 }
 
 .slot {
+  position: relative;
   align-self: flex-start;
   margin-left: var(--px);
   padding: 0 var(--px);

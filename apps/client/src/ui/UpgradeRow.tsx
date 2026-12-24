@@ -8,6 +8,8 @@ import { Sprite } from './Sprite.tsx'
 
 type UpgradeRowProps = {
   sprite: SpriteName
+  /** Par-dessus le dessin. */
+  frame?: ReactNode
   name: string
   /** Remplace le nom s'il doit être un bouton. */
   title?: ReactNode
@@ -22,7 +24,7 @@ type UpgradeRowProps = {
 }
 
 export function UpgradeRow(props: UpgradeRowProps) {
-  const { sprite, name, title = name, stats, purchase, buyLabel, soldOut, children } = props
+  const { sprite, frame, name, title = name, stats, purchase, buyLabel, soldOut, children } = props
   const { t } = useTranslation()
   const cost = useGame((game) => purchaseCost(game, purchase))
   const affordable = useGame((game) => cost !== null && game.coins >= cost)
@@ -30,6 +32,7 @@ export function UpgradeRow(props: UpgradeRowProps) {
     <li className={styles.row}>
       <div className={styles.slot}>
         <Sprite name={sprite} />
+        {frame}
       </div>
       <div className={styles.details}>
         <h2>{title}</h2>
