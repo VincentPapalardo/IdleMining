@@ -1,0 +1,279 @@
+{
+  "size": 32,
+  "sprites": {
+    "mat_wood": {
+      "category": "material",
+      "ember": true
+    },
+    "mat_iron": {
+      "category": "material",
+      "ember": true
+    },
+    "mat_coal": {
+      "category": "material",
+      "ember": true
+    },
+    "mat_copper": {
+      "category": "material",
+      "ember": true
+    },
+    "mat_silver": {
+      "category": "material",
+      "ember": true
+    },
+    "mat_gold": {
+      "category": "material",
+      "ember": false
+    },
+    "mat_mithril": {
+      "category": "material",
+      "ember": true
+    },
+    "mine_wood": {
+      "category": "mine",
+      "ember": true
+    },
+    "mine_iron": {
+      "category": "mine",
+      "ember": true
+    },
+    "mine_coal": {
+      "category": "mine",
+      "ember": true
+    },
+    "mine_copper": {
+      "category": "mine",
+      "ember": true
+    },
+    "mine_silver": {
+      "category": "mine",
+      "ember": true
+    },
+    "mine_gold": {
+      "category": "mine",
+      "ember": true
+    },
+    "mine_mithril": {
+      "category": "mine",
+      "ember": true
+    },
+    "weapon_dagger": {
+      "category": "weapon",
+      "ember": true
+    },
+    "weapon_axe": {
+      "category": "weapon",
+      "ember": true
+    },
+    "weapon_sword": {
+      "category": "weapon",
+      "ember": true
+    },
+    "weapon_bow": {
+      "category": "weapon",
+      "ember": true
+    },
+    "weapon_spear": {
+      "category": "weapon",
+      "ember": true
+    },
+    "weapon_mace": {
+      "category": "weapon",
+      "ember": true
+    },
+    "weapon_crossbow": {
+      "category": "weapon",
+      "ember": true
+    },
+    "weapon_greatsword": {
+      "category": "weapon",
+      "ember": true
+    },
+    "weapon_runeblade": {
+      "category": "weapon",
+      "ember": true
+    },
+    "legend_carnwennan": {
+      "category": "legendary",
+      "ember": true
+    },
+    "legend_perun": {
+      "category": "legendary",
+      "ember": true
+    },
+    "legend_excalibur": {
+      "category": "legendary",
+      "ember": true
+    },
+    "legend_durandal": {
+      "category": "legendary",
+      "ember": true
+    },
+    "legend_joyeuse": {
+      "category": "legendary",
+      "ember": true
+    },
+    "legend_failnaught": {
+      "category": "legendary",
+      "ember": true
+    },
+    "legend_rhongomiant": {
+      "category": "legendary",
+      "ember": true
+    },
+    "legend_gungnir": {
+      "category": "legendary",
+      "ember": true
+    },
+    "legend_gae_bolg": {
+      "category": "legendary",
+      "ember": true
+    },
+    "legend_dagda": {
+      "category": "legendary",
+      "ember": true
+    },
+    "legend_tell": {
+      "category": "legendary",
+      "ember": true
+    },
+    "legend_balmung": {
+      "category": "legendary",
+      "ember": true
+    },
+    "legend_caladbolg": {
+      "category": "legendary",
+      "ember": true
+    },
+    "legend_tyrfing": {
+      "category": "legendary",
+      "ember": true
+    },
+    "legend_dainsleif": {
+      "category": "legendary",
+      "ember": true
+    },
+    "forge_anvil": {
+      "category": "forge",
+      "ember": true
+    },
+    "forge_bellows": {
+      "category": "forge",
+      "ember": true
+    },
+    "forge_shelf": {
+      "category": "forge",
+      "ember": true
+    },
+    "forge_hearth_0": {
+      "category": "forge",
+      "ember": true
+    },
+    "forge_hearth_1": {
+      "category": "forge",
+      "ember": true
+    },
+    "forge_hearth_2": {
+      "category": "forge",
+      "ember": true
+    },
+    "forge_hearth_3": {
+      "category": "forge",
+      "ember": true
+    },
+    "forge_smith_0": {
+      "category": "forge",
+      "ember": true
+    },
+    "forge_smith_1": {
+      "category": "forge",
+      "ember": true
+    },
+    "forge_smith_2": {
+      "category": "forge",
+      "ember": true
+    },
+    "forge_smith_3": {
+      "category": "forge",
+      "ember": true
+    },
+    "staff_vendor": {
+      "category": "staff",
+      "ember": true
+    },
+    "staff_apprentice": {
+      "category": "staff",
+      "ember": true
+    },
+    "staff_expedition": {
+      "category": "staff",
+      "ember": true
+    },
+    "icon_coins": {
+      "category": "icon",
+      "ember": false
+    },
+    "icon_renown": {
+      "category": "icon",
+      "ember": false
+    },
+    "icon_settings": {
+      "category": "icon",
+      "ember": false
+    },
+    "icon_sound": {
+      "category": "icon",
+      "ember": false
+    },
+    "icon_leaderboard": {
+      "category": "icon",
+      "ember": false
+    },
+    "icon_codex": {
+      "category": "icon",
+      "ember": false
+    },
+    "icon_second_screen": {
+      "category": "icon",
+      "ember": false
+    },
+    "icon_lock": {
+      "category": "icon",
+      "ember": false
+    }
+  },
+  "special": {
+    "scene_forge_bg": {
+      "width": 180,
+      "height": 110
+    },
+    "scene_furnace_0": {
+      "width": 64,
+      "height": 96
+    },
+    "scene_furnace_1": {
+      "width": 64,
+      "height": 96
+    },
+    "scene_furnace_2": {
+      "width": 64,
+      "height": 96
+    },
+    "scene_furnace_3": {
+      "width": 64,
+      "height": 96
+    },
+    "scene_anvil": {
+      "width": 32,
+      "height": 16
+    },
+    "scene_hot_ingot": {
+      "width": 16,
+      "height": 8
+    },
+    "ui_coin": {
+      "width": 12,
+      "height": 12
+    }
+  }
+}
