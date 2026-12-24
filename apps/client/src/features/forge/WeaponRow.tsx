@@ -1,16 +1,18 @@
-import { purchaseGain, recipeOf, WEAPONS, type WeaponId } from '@forge/game'
+import { lastQuality, purchaseGain, recipeOf, WEAPONS, type WeaponId } from '@forge/game'
 import { useTranslation } from 'react-i18next'
 import { useShallow } from 'zustand/shallow'
 import { forgeWeapon, useGame } from '../../game/index.ts'
 import panels from '../../ui/panels.module.css'
 import { Level, UpgradeRow } from '../../ui/UpgradeRow.tsx'
 import styles from './ForgeScreen.module.css'
+import { QualityFrame, QualityMultiplier } from './Quality.tsx'
 
 /** `station` : le poste qui reçoit l'arme, ou `null` pour tous. */
 export function WeaponRow({ id, station }: { id: WeaponId; station: number | null }) {
   const { t } = useTranslation()
   const purchase = { kind: 'mastery', weapon: id } as const
   const level = useGame((game) => game.weapons[id].mastery)
+  const quality = useGame((game) => lastQuality(game, id))
   const gain = useGame((game) => purchaseGain(game, purchase))
   const chosen = useGame((game) =>
     game.stations.some(({ weapon }, i) => weapon === id && (station === null || station === i)),
@@ -19,16 +21,20 @@ export function WeaponRow({ id, station }: { id: WeaponId; station: number | nul
   return (
     <UpgradeRow
       sprite={`weapon_${id}`}
+      frame={quality && <QualityFrame quality={quality} />}
       name={name}
       title={
-        <button
-          type="button"
-          className={styles.pick}
-          aria-pressed={chosen}
-          onClick={() => forgeWeapon(id, station)}
-        >
-          {name}
-        </button>
+        <>
+          <button
+            type="button"
+            className={styles.pick}
+            aria-pressed={chosen}
+            onClick={() => forgeWeapon(id, station)}
+          >
+            {name}
+          </button>
+          {quality && <QualityMultiplier quality={quality} />}
+        </>
       }
       stats={
         <>

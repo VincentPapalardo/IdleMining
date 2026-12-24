@@ -40,6 +40,12 @@
     "axe": "Hache",
     "sword": "Épée"
   },
+  "quality": {
+    "common": "commune",
+    "fine": "soignée",
+    "rare": "rare",
+    "epic": "épique"
+  },
   "row": {
     "level": "niv. {{value, number}}",
     "upgrade": "Améliorer : {{name}}",
@@ -56,6 +62,8 @@
     "sell_one": "Vendre {{count, short}} arme",
     "sell_other": "Vendre {{count, short}} armes",
     "progress": "Fournée en cours",
+    "lastBatch": "Dernière fournée : {{quality}}",
+    "multiplier": "×{{value, short}}",
     "station": "Poste {{number}} : {{weapon}}",
     "idle": "au repos",
     "forAllStations": "Arme pour tous les postes",

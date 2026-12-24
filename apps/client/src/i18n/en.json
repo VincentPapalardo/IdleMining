@@ -40,6 +40,12 @@
     "axe": "Axe",
     "sword": "Sword"
   },
+  "quality": {
+    "common": "common",
+    "fine": "fine",
+    "rare": "rare",
+    "epic": "epic"
+  },
   "row": {
     "level": "lvl {{value, number}}",
     "upgrade": "Upgrade: {{name}}",
@@ -56,6 +62,8 @@
     "sell_one": "Sell {{count, short}} weapon",
     "sell_other": "Sell {{count, short}} weapons",
     "progress": "Batch in progress",
+    "lastBatch": "Last batch: {{quality}}",
+    "multiplier": "×{{value, short}}",
     "station": "Station {{number}}: {{weapon}}",
     "idle": "idle",
     "forAllStations": "Weapon for all stations",

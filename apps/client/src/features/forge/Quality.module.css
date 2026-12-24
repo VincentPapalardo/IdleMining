@@ -1,0 +1,39 @@
+/* Couleurs et nombre de points : « Cadres de qualité » dans docs/ART_DIRECTION.md. */
+[data-quality="common"] {
+  --quality: #978a98;
+}
+
+[data-quality="fine"] {
+  --quality: #9fb1c2;
+}
+
+[data-quality="rare"] {
+  --quality: #a37392;
+}
+
+[data-quality="epic"] {
+  --quality: #e2521f;
+}
+
+.frame {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+  gap: var(--px);
+  padding: calc(2 * var(--px));
+  border: var(--px) solid var(--quality);
+}
+
+.frame > span {
+  width: calc(2 * var(--px));
+  height: calc(2 * var(--px));
+  background: var(--quality);
+}
+
+.multiplier {
+  margin-left: calc(3 * var(--px));
+  color: var(--quality);
+  font-size: var(--text-small);
+}
