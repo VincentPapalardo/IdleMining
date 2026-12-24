@@ -1,4 +1,4 @@
-import { masteryGain, purchaseCost, recipeOf, WEAPONS, type WeaponId } from '@forge/game'
+import { purchaseCost, purchaseGain, recipeOf, WEAPONS, type WeaponId } from '@forge/game'
 import { useTranslation } from 'react-i18next'
 import { useShallow } from 'zustand/shallow'
 import { dispatch, forgeEverywhere, useGame } from '../../game/index.ts'
@@ -9,7 +9,7 @@ export function WeaponRow({ id }: { id: WeaponId }) {
   const { t } = useTranslation()
   const purchase = { kind: 'mastery', weapon: id } as const
   const level = useGame((game) => game.weapons[id].mastery)
-  const gain = useGame((game) => masteryGain(game, id))
+  const gain = useGame((game) => purchaseGain(game, purchase))
   const cost = useGame((game) => purchaseCost(game, purchase) ?? 0)
   const affordable = useGame((game) => game.coins >= cost)
   const chosen = useGame((game) => game.stations.some(({ weapon }) => weapon === id))

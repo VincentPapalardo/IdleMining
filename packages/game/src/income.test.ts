@@ -6,7 +6,8 @@ import {
   type GameState,
   incomePerSecond,
   inventoryValue,
-  masteryGain,
+  type Purchase,
+  purchaseGain,
   type WeaponId,
 } from './index.ts'
 
@@ -53,9 +54,20 @@ test.each([1, 24])('the gain of mastery level %i + 1 is what the purchase adds',
   const state = { ...base, coins: 1e9, weapons: { ...base.weapons, sword } }
   const purchase = { kind: 'mastery', weapon: 'sword' } as const
   const after = applyAction(state, { type: 'buy', purchase })
-  expect(masteryGain(state, 'sword')).toBeCloseTo(incomePerSecond(after) - incomePerSecond(state))
+  expect(purchaseGain(state, purchase)).toBeCloseTo(incomePerSecond(after) - incomePerSecond(state))
   // Une arme pas encore choisie est évaluée comme si on la forgeait : le niveau 2 double son prix.
-  expect(masteryGain(state, 'dagger')).toBeCloseTo(incomePerSecond(state, ['dagger', 'dagger']))
+  expect(purchaseGain(state, { kind: 'mastery', weapon: 'dagger' })).toBeCloseTo(
+    incomePerSecond(state, ['dagger', 'dagger']),
+  )
+})
+
+test('only the mine that slows the forge down adds income', () => {
+  const state = automated([20, 40, 3], ['sword'], 4)
+  const gain = (purchase: Purchase) => purchaseGain(state, purchase)
+  // Le charbon passe de 3 à 4 niveaux : un tiers de revenu en plus.
+  expect(gain({ kind: 'mine', material: 'coal' })).toBeCloseTo(incomePerSecond(state) / 3)
+  expect(gain({ kind: 'mine', material: 'wood' })).toBe(0)
+  expect(gain({ kind: 'mine', material: 'iron' })).toBe(0)
 })
 
 test('the inventory is worth what selling it pays', () => {

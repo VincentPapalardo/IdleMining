@@ -2,7 +2,8 @@ import { MATERIAL_IDS } from './content/materials.ts'
 import { QUALITIES, QUALITY_IDS } from './content/qualities.ts'
 import { recipeOf, WEAPONS, type WeaponId } from './content/weapons.ts'
 import { mineRate, weaponPrice } from './economy.ts'
-import type { GameState } from './state.ts'
+import { applyPurchase, type Purchase } from './purchases.ts'
+import { type GameState, toDraft } from './state.ts'
 
 /** Ce que la qualité ajoute au prix, en moyenne sur les tirages. */
 export const AVERAGE_QUALITY = QUALITY_IDS.reduce(
@@ -39,11 +40,11 @@ export function incomePerSecond(
   }, 0)
 }
 
-/** Revenu ajouté par le prochain niveau de maîtrise, si tous les postes forgent cette arme. */
-export function masteryGain(state: GameState, weapon: WeaponId): number {
-  const { mastery } = state.weapons[weapon]
-  const priceRatio =
-    weaponPrice(weapon, mastery + 1, 'common') / weaponPrice(weapon, mastery, 'common')
-  const weapons = state.stations.map(() => weapon)
-  return incomePerSecond(state, weapons) * (priceRatio - 1)
+/** Revenu ajouté par un achat. Une maîtrise est évaluée comme si tous les postes forgeaient l'arme. */
+export function purchaseGain(state: GameState, purchase: Purchase): number {
+  const weapons =
+    purchase.kind === 'mastery' ? state.stations.map(() => purchase.weapon) : undefined
+  const after = toDraft(state)
+  applyPurchase(after, purchase)
+  return incomePerSecond(after, weapons) - incomePerSecond(state, weapons)
 }
