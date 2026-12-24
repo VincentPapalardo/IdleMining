@@ -42,7 +42,10 @@
   height: max(44px, calc(22 * var(--px)));
 }
 
+/* Rétrécit au besoin : avant le chargement de Jersey 10, la police de secours est plus large. */
 .tab {
+  min-width: 0;
+  overflow: hidden;
   padding: 0 calc(2 * var(--px)) 2px;
   border-top: calc(2 * var(--px)) solid transparent;
   color: var(--tab);

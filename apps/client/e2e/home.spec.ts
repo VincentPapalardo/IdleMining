@@ -19,6 +19,16 @@ for (const [locale, weapon, income] of [
   })
 }
 
+test.describe('without the pixel font', () => {
+  test.use({ locale: 'fr-FR' })
+  test('the page still fits in 360 px', async ({ page }) => {
+    await page.route('**/*.woff*', (route) => route.abort())
+    await page.goto('/')
+    await expect(page.getByRole('heading').first()).toBeVisible()
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(360)
+  })
+})
+
 test.describe('scene animations', () => {
   const states = () => document.getAnimations().map((animation) => animation.playState)
 
