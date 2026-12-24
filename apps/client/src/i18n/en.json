@@ -40,13 +40,17 @@
     "axe": "Axe",
     "sword": "Sword"
   },
-  "forge": {
+  "row": {
     "level": "lvl {{value, number}}",
-    "gain": "+{{value, rate}}/s",
-    "upgrade": "Upgrade: {{weapon}}",
+    "upgrade": "Upgrade: {{name}}",
+    "unlockAt": "at {{value, short}} coins earned"
+  },
+  "mine": {
     "harvest": "Harvest: {{name}}",
-    "locked": "Locked: {{name}}",
-    "unlockAt": "at {{value, short}} coins earned",
+    "locked": "Locked: {{name}}"
+  },
+  "forge": {
+    "gain": "+{{value, rate}}/s",
     "sell_zero": "Nothing to sell",
     "sell_one": "Sell {{count, short}} weapon",
     "sell_other": "Sell {{count, short}} weapons",

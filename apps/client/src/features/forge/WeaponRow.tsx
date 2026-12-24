@@ -1,71 +1,39 @@
-import { masteryGain, purchaseCost, recipeOf, WEAPONS, type WeaponId } from '@forge/game'
+import { purchaseGain, recipeOf, WEAPONS, type WeaponId } from '@forge/game'
 import { useTranslation } from 'react-i18next'
 import { useShallow } from 'zustand/shallow'
-import { dispatch, forgeEverywhere, useGame } from '../../game/index.ts'
-import { Sprite } from '../../ui/Sprite.tsx'
+import { forgeEverywhere, useGame } from '../../game/index.ts'
+import panels from '../../ui/panels.module.css'
+import { UpgradeRow } from '../../ui/UpgradeRow.tsx'
 import styles from './ForgeScreen.module.css'
 
 export function WeaponRow({ id }: { id: WeaponId }) {
   const { t } = useTranslation()
   const purchase = { kind: 'mastery', weapon: id } as const
   const level = useGame((game) => game.weapons[id].mastery)
-  const gain = useGame((game) => masteryGain(game, id))
-  const cost = useGame((game) => purchaseCost(game, purchase) ?? 0)
-  const affordable = useGame((game) => game.coins >= cost)
+  const gain = useGame((game) => purchaseGain(game, purchase))
   const chosen = useGame((game) => game.stations.some(({ weapon }) => weapon === id))
+  const name = t(`weapon.${id}`)
   return (
-    <li className={styles.weapon}>
-      <div className={styles.slot}>
-        <Sprite name={`weapon_${id}`} />
-      </div>
-      <div className={styles.details}>
-        <h2>
-          <button
-            type="button"
-            className={styles.pick}
-            aria-pressed={chosen}
-            onClick={() => forgeEverywhere(id)}
-          >
-            {t(`weapon.${id}`)}
-          </button>
-        </h2>
-        <p className={styles.stats}>
-          <span className={styles.level}>{t('forge.level', { value: level })}</span>
-          <span className={styles.gain}>{t('forge.gain', { value: gain })}</span>
-        </p>
-      </div>
-      <button
-        type="button"
-        className={styles.buy}
-        disabled={!affordable}
-        onClick={() => dispatch({ type: 'buy', purchase })}
-      >
-        <span className="sr-only">{t('forge.upgrade', { weapon: t(`weapon.${id}`) })}</span>
-        <Sprite name="ui_coin" />
-        <span className={cost < 10_000 ? undefined : styles.long}>
-          {t('price', { value: cost })}
-        </span>
-      </button>
+    <UpgradeRow
+      sprite={`weapon_${id}`}
+      name={name}
+      title={
+        <button
+          type="button"
+          className={styles.pick}
+          aria-pressed={chosen}
+          onClick={() => forgeEverywhere(id)}
+        >
+          {name}
+        </button>
+      }
+      level={level}
+      gain={<span className={panels.gain}>{t('forge.gain', { value: gain })}</span>}
+      purchase={purchase}
+    >
       {chosen && <Recipe id={id} />}
       <Batches weapon={id} />
-    </li>
-  )
-}
-
-export function LockedWeaponRow({ id }: { id: WeaponId }) {
-  const { t } = useTranslation()
-  return (
-    <li className={styles.weapon}>
-      <div className={styles.slot}>
-        <Sprite name="icon_lock" />
-      </div>
-      <div className={styles.details}>
-        <h2>{t(`weapon.${id}`)}</h2>
-        <p className={`${styles.stats} ${styles.level}`}>
-          {t('forge.unlockAt', { value: WEAPONS[id].unlockAt })}
-        </p>
-      </div>
-    </li>
+    </UpgradeRow>
   )
 }
 
@@ -82,7 +50,7 @@ function Recipe({ id }: { id: WeaponId }) {
   const parts = recipeOf(id).map(([material, need], i) =>
     t(`amount.${material}`, { amount: owned[i] === need ? need : `${owned[i]}/${need}` }),
   )
-  return <p className={styles.recipe}>{parts.join(', ')}</p>
+  return <p className={panels.note}>{parts.join(', ')}</p>
 }
 
 function Batches({ weapon }: { weapon: WeaponId }) {

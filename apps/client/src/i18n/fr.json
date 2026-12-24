@@ -40,13 +40,17 @@
     "axe": "Hache",
     "sword": "Épée"
   },
-  "forge": {
+  "row": {
     "level": "niv. {{value, number}}",
-    "gain": "+{{value, rate}}/s",
-    "upgrade": "Améliorer : {{weapon}}",
+    "upgrade": "Améliorer : {{name}}",
+    "unlockAt": "à {{value, short}} écus gagnés"
+  },
+  "mine": {
     "harvest": "Récolter : {{name}}",
-    "locked": "Verrouillé : {{name}}",
-    "unlockAt": "à {{value, short}} écus gagnés",
+    "locked": "Verrouillé : {{name}}"
+  },
+  "forge": {
+    "gain": "+{{value, rate}}/s",
     "sell_zero": "Rien à vendre",
     "sell_one": "Vendre {{count, short}} arme",
     "sell_other": "Vendre {{count, short}} armes",

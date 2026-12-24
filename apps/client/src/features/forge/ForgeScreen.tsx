@@ -1,35 +1,29 @@
-import { inventoryValue, MATERIAL_IDS, MATERIALS, WEAPON_IDS, WEAPONS } from '@forge/game'
+import { inventoryValue, WEAPON_IDS, WEAPONS } from '@forge/game'
 import { useTranslation } from 'react-i18next'
 import { dispatch, useGame } from '../../game/index.ts'
+import { MaterialCards } from '../../ui/MaterialCards.tsx'
+import panels from '../../ui/panels.module.css'
 import { Sprite } from '../../ui/Sprite.tsx'
+import { LockedRow } from '../../ui/UpgradeRow.tsx'
+import { useVisible } from '../../ui/useVisible.ts'
 import { ForgeScene } from './ForgeScene.tsx'
-import styles from './ForgeScreen.module.css'
-import { MaterialCard } from './MaterialCard.tsx'
-import { LockedWeaponRow, WeaponRow } from './WeaponRow.tsx'
-
-/** Contenus débloqués, plus le suivant comme objectif. `ids` est rangé par ordre de déblocage. */
-function useVisible<T extends string>(ids: T[], content: Record<T, { unlockAt: number }>) {
-  const unlocked = useGame(
-    ({ totalEarned }) => ids.filter((id) => totalEarned >= content[id].unlockAt).length,
-  )
-  return ids.slice(0, unlocked + 1).map((id, i) => ({ id, locked: i >= unlocked }))
-}
+import { WeaponRow } from './WeaponRow.tsx'
 
 export function ForgeScreen() {
-  const materials = useVisible(MATERIAL_IDS, MATERIALS)
+  const { t } = useTranslation()
   const weapons = useVisible(WEAPON_IDS, WEAPONS)
   return (
     <>
       <ForgeScene />
-      <ul className={styles.materials}>
-        {materials.map(({ id, locked }) => (
-          <MaterialCard key={id} id={id} unlockAt={locked ? MATERIALS[id].unlockAt : null} />
-        ))}
-      </ul>
+      <MaterialCards />
       <SellButton />
-      <ul className={styles.weapons}>
+      <ul className={panels.rows}>
         {weapons.map(({ id, locked }) =>
-          locked ? <LockedWeaponRow key={id} id={id} /> : <WeaponRow key={id} id={id} />,
+          locked ? (
+            <LockedRow key={id} name={t(`weapon.${id}`)} unlockAt={WEAPONS[id].unlockAt} />
+          ) : (
+            <WeaponRow key={id} id={id} />
+          ),
         )}
       </ul>
     </>
@@ -50,7 +44,7 @@ function SellButton() {
   return (
     <button
       type="button"
-      className={`${styles.buy} ${styles.sell}`}
+      className={`${panels.buy} ${panels.buyWide}`}
       disabled={count === 0}
       onClick={() => dispatch({ type: 'sell' })}
     >
