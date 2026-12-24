@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test'
+import { mines, openGame, pixelFontLoaded } from './save.ts'
 
 for (const [locale, weapon, income] of [
   ['fr-FR', 'Dague', '+0 écus/s'],
@@ -50,3 +51,31 @@ test.describe('scene animations', () => {
     expect(await page.evaluate(states)).toEqual([])
   })
 })
+
+for (const [locale, tabs] of [
+  ['fr-FR', ['Mine', 'Forge', 'Boutique']],
+  ['en-US', ['Mine', 'Forge', 'Shop']],
+] as const) {
+  test.describe(`rows in ${locale}`, () => {
+    test.use({ locale })
+    test('no text runs under a buy button', async ({ page }) => {
+      await openGame(page, { coins: 1e6, totalEarned: 1e6, materials: mines(24, 24, 24) })
+      await pixelFontLoaded(page)
+      for (const tab of tabs) {
+        await page.getByRole('button', { name: tab, exact: true }).click()
+        const hidden = await page.getByRole('listitem').evaluateAll((rows) =>
+          rows.flatMap((row) => {
+            const button = [...row.querySelectorAll('button')].at(-1)?.getBoundingClientRect()
+            const texts = [...row.querySelectorAll('h2, h2 + p')].filter((text) => {
+              const range = document.createRange()
+              range.selectNodeContents(text)
+              return button && range.getBoundingClientRect().right > button.left
+            })
+            return texts.map((text) => text.textContent)
+          }),
+        )
+        expect(hidden, tab).toEqual([])
+      }
+    })
+  })
+}

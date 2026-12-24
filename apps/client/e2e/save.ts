@@ -28,3 +28,11 @@ export const mines = (wood: number, iron: number, coal: number): GameState['mate
   iron: { stock: 0, mineLevel: iron },
   coal: { stock: 0, mineLevel: coal },
 })
+
+/** À attendre avant de mesurer un texte : la police de secours est plus large que Jersey 10. */
+export async function pixelFontLoaded(page: Page) {
+  const loaded = await page.evaluate(
+    async () => (await document.fonts.load('28px "Jersey 10"')).length,
+  )
+  if (loaded === 0) throw new Error('Jersey 10 is missing')
+}

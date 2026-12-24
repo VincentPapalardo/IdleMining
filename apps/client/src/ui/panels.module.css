@@ -84,6 +84,11 @@
   padding-left: calc(5 * var(--px));
 }
 
+/* Un nom sans rien dessous est centré face à l'image. */
+.details:not(:has(p)) {
+  align-self: center;
+}
+
 .stats {
   display: flex;
   gap: calc(2 * var(--px));
@@ -147,8 +152,23 @@
 .note {
   display: flex;
   grid-column: 1 / -1;
+  flex-wrap: wrap;
   justify-content: space-between;
   padding: 0 calc(4 * var(--px)) calc(5 * var(--px));
   color: var(--muted);
   font-size: var(--text-small);
+}
+
+/* À la place du bouton, une fois tout acheté. */
+.soldOut {
+  width: calc(51 * var(--px));
+  margin-right: calc(4 * var(--px));
+  color: var(--muted);
+  font-size: var(--text-small);
+  text-align: center;
+}
+
+/* Liste collée sous l'en-tête, sans rien au-dessus. */
+.first {
+  padding-top: calc(3 * var(--px));
 }

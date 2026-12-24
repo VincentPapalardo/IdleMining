@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next'
 import styles from './App.module.css'
 import { ForgeScreen } from './features/forge/ForgeScreen.tsx'
 import { MineScreen } from './features/mine/MineScreen.tsx'
+import { ShopScreen } from './features/shop/ShopScreen.tsx'
 import { useGame, useSession } from './game/index.ts'
 import { Sprite } from './ui/Sprite.tsx'
 import { useRisingNumber } from './ui/useRisingNumber.ts'
@@ -11,7 +12,7 @@ import { useRisingNumber } from './ui/useRisingNumber.ts'
 const TABS = ['mine', 'forge', 'shop', 'codex'] as const
 
 /** `null` : l'écran n'existe pas encore. */
-const SCREENS = { mine: MineScreen, forge: ForgeScreen, shop: null, codex: null }
+const SCREENS = { mine: MineScreen, forge: ForgeScreen, shop: ShopScreen, codex: null }
 
 export function App() {
   const { t } = useTranslation()

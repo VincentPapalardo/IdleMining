@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { useShallow } from 'zustand/shallow'
 import { forgeEverywhere, useGame } from '../../game/index.ts'
 import panels from '../../ui/panels.module.css'
-import { UpgradeRow } from '../../ui/UpgradeRow.tsx'
+import { Level, UpgradeRow } from '../../ui/UpgradeRow.tsx'
 import styles from './ForgeScreen.module.css'
 
 export function WeaponRow({ id }: { id: WeaponId }) {
@@ -27,8 +27,12 @@ export function WeaponRow({ id }: { id: WeaponId }) {
           {name}
         </button>
       }
-      level={level}
-      gain={<span className={panels.gain}>{t('row.gain', { value: gain })}</span>}
+      stats={
+        <>
+          <Level value={level} />
+          <span className={panels.gain}>{t('row.gain', { value: gain })}</span>
+        </>
+      }
       purchase={purchase}
     >
       {chosen && <Recipe id={id} />}
