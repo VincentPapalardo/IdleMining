@@ -28,7 +28,7 @@ export function WeaponRow({ id }: { id: WeaponId }) {
         </button>
       }
       level={level}
-      gain={<span className={panels.gain}>{t('forge.gain', { value: gain })}</span>}
+      gain={<span className={panels.gain}>{t('row.gain', { value: gain })}</span>}
       purchase={purchase}
     >
       {chosen && <Recipe id={id} />}

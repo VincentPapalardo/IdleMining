@@ -1,17 +1,24 @@
 import { incomePerSecond } from '@forge/game'
+import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import styles from './App.module.css'
 import { ForgeScreen } from './features/forge/ForgeScreen.tsx'
+import { MineScreen } from './features/mine/MineScreen.tsx'
 import { useGame, useSession } from './game/index.ts'
 import { Sprite } from './ui/Sprite.tsx'
 import { useRisingNumber } from './ui/useRisingNumber.ts'
 
 const TABS = ['mine', 'forge', 'shop', 'codex'] as const
 
+/** `null` : l'écran n'existe pas encore. */
+const SCREENS = { mine: MineScreen, forge: ForgeScreen, shop: null, codex: null }
+
 export function App() {
   const { t } = useTranslation()
   const status = useSession((session) => session.status)
   const saveFailed = useSession((session) => session.saveFailed)
+  const [current, setCurrent] = useState<(typeof TABS)[number]>('forge')
+  const Screen = SCREENS[current]
   if (status === 'loading') return null
   if (status !== 'playing') {
     return (
@@ -33,7 +40,7 @@ export function App() {
             {t('notice.saveFailed')}
           </p>
         )}
-        <ForgeScreen />
+        {Screen && <Screen />}
       </main>
       <nav className={styles.tabs}>
         {TABS.map((tab) => (
@@ -41,9 +48,9 @@ export function App() {
             key={tab}
             type="button"
             className={styles.tab}
-            // Les autres écrans n'existent pas encore.
-            disabled={tab !== 'forge'}
-            aria-current={tab === 'forge' ? 'page' : undefined}
+            disabled={!SCREENS[tab]}
+            aria-current={tab === current ? 'page' : undefined}
+            onClick={() => setCurrent(tab)}
           >
             {t(`tab.${tab}`)}
           </button>

@@ -43,14 +43,15 @@
   "row": {
     "level": "lvl {{value, number}}",
     "upgrade": "Upgrade: {{name}}",
-    "unlockAt": "at {{value, short}} coins earned"
+    "unlockAt": "at {{value, short}} coins earned",
+    "gain": "+{{value, rate}}/s"
   },
   "mine": {
     "harvest": "Harvest: {{name}}",
-    "locked": "Locked: {{name}}"
+    "locked": "Locked: {{name}}",
+    "doubles": "×2 at lvl {{level, number}}"
   },
   "forge": {
-    "gain": "+{{value, rate}}/s",
     "sell_zero": "Nothing to sell",
     "sell_one": "Sell {{count, short}} weapon",
     "sell_other": "Sell {{count, short}} weapons",
