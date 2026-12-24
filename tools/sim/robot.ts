@@ -1,4 +1,5 @@
 import {
+  AVERAGE_QUALITY,
   applyAction,
   clickYield,
   type GameState,
@@ -7,8 +8,7 @@ import {
   mineRate,
   type Purchase,
   purchaseCost,
-  QUALITIES,
-  QUALITY_IDS,
+  recipeOf,
   WEAPON_IDS,
   WEAPONS,
   type WeaponId,
@@ -27,14 +27,6 @@ function scarcest(state: GameState, weapon: WeaponId): MaterialId {
  * 10 s de revenu. Valeur calée sur le prototype de GAME_DESIGN.md (vendeur 2 min, apprenti 2 min 40).
  */
 const EMPLOYEE_BUDGET_SECONDS = 10
-
-const AVERAGE_QUALITY = QUALITY_IDS.reduce(
-  (sum, id) => sum + (QUALITIES[id].weight / 1000) * QUALITIES[id].priceMultiplier,
-  0,
-)
-
-const recipeOf = (weapon: WeaponId) =>
-  Object.entries(WEAPONS[weapon].recipe) as [MaterialId, number][]
 
 const unlockedWeapons = (state: GameState) =>
   WEAPON_IDS.filter((id) => state.totalEarned >= WEAPONS[id].unlockAt)

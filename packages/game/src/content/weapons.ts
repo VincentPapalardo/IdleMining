@@ -19,3 +19,7 @@ const weapons = {
 export type WeaponId = keyof typeof weapons
 export const WEAPONS: Record<WeaponId, WeaponDef> = weapons
 export const WEAPON_IDS = Object.keys(weapons) as WeaponId[]
+
+export function recipeOf(weapon: WeaponId): [MaterialId, number][] {
+  return Object.entries(WEAPONS[weapon].recipe) as [MaterialId, number][]
+}

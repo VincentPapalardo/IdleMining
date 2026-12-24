@@ -1,9 +1,9 @@
 import type { MaterialId } from './content/materials.ts'
 import { QUALITY_IDS } from './content/qualities.ts'
-import { WEAPON_IDS, WEAPONS } from './content/weapons.ts'
+import { recipeOf, WEAPON_IDS, WEAPONS } from './content/weapons.ts'
 import { weaponPrice } from './economy.ts'
 import { drawQuality } from './random.ts'
-import type { Draft, Station } from './state.ts'
+import type { Draft, GameState, Station } from './state.ts'
 
 /** Arrondi au centième : sans lui, dix fois 0,4 donne 3,9999… et il manque une unité à la forge. */
 export function addStock(state: Draft, material: MaterialId, amount: number): void {
@@ -16,8 +16,7 @@ export function tryStartBatch(state: Draft, station: Station): void {
   const { weapon } = station
   if (!weapon || station.batch) return
 
-  const { recipe, duration } = WEAPONS[weapon]
-  const needs = Object.entries(recipe) as [MaterialId, number][]
+  const needs = recipeOf(weapon)
   const quantity = needs.reduce(
     (max, [id, need]) => Math.min(max, Math.floor(state.materials[id].stock / need)),
     state.anvilLevel,
@@ -26,7 +25,7 @@ export function tryStartBatch(state: Draft, station: Station): void {
 
   for (const [id, need] of needs) addStock(state, id, -need * quantity)
   const number = state.weapons[weapon].batchesStarted++
-  station.batch = { weapon, number, quantity, ticksLeft: duration }
+  station.batch = { weapon, number, quantity, ticksLeft: WEAPONS[weapon].duration }
 }
 
 export function advanceBatch(state: Draft, station: Station): void {
@@ -39,14 +38,22 @@ export function advanceBatch(state: Draft, station: Station): void {
   station.batch = null
 }
 
-export function sellInventory(state: Draft): void {
+export function inventoryValue(state: GameState): number {
+  let value = 0
   for (const weapon of WEAPON_IDS) {
     const { inventory, mastery } = state.weapons[weapon]
     for (const quality of QUALITY_IDS) {
-      const income = inventory[quality] * weaponPrice(weapon, mastery, quality)
-      state.coins += income
-      state.totalEarned += income
-      inventory[quality] = 0
+      value += inventory[quality] * weaponPrice(weapon, mastery, quality)
     }
+  }
+  return value
+}
+
+export function sellInventory(state: Draft): void {
+  const income = inventoryValue(state)
+  state.coins += income
+  state.totalEarned += income
+  for (const weapon of WEAPON_IDS) {
+    for (const quality of QUALITY_IDS) state.weapons[weapon].inventory[quality] = 0
   }
 }
