@@ -89,6 +89,15 @@ test('the apprentice waits for materials', () => {
   expect(inventory(play(state, click('iron', 5), 4), 'dagger')).toBe(1)
 })
 
+test('a new station makes the same weapon as the first one', () => {
+  const buyStation: Action = { type: 'buy', purchase: { kind: 'station' } }
+  expect(play(stocked, forge('axe'), buyStation).stations[1]).toEqual({
+    weapon: 'axe',
+    batch: null,
+  })
+  expect(play(stocked, buyStation).stations[1]).toEqual({ weapon: null, batch: null })
+})
+
 test('stations forge in parallel', () => {
   const state = play(stocked, { type: 'buy', purchase: { kind: 'station' } })
   expect(state.coins).toBe(1e6 - 25_000)

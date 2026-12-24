@@ -56,5 +56,29 @@
     "sell_one": "Sell {{count, short}} weapon",
     "sell_other": "Sell {{count, short}} weapons",
     "progress": "Batch in progress"
+  },
+  "shop": {
+    "hire": "Hire: {{name}}",
+    "hired": "Hired",
+    "needMines": "Your mines cannot keep up yet",
+    "seller": {
+      "name": "Seller",
+      "effect": "Sells your weapons, even while you are away"
+    },
+    "apprentice": {
+      "name": "Apprentice",
+      "effect": "Restarts the forge, even while you are away"
+    },
+    "anvil": {
+      "name": "Anvil",
+      "gain": "+1 item",
+      "effect": "in every batch"
+    },
+    "station": {
+      "name": "Station",
+      "owned": "{{owned}} of {{max}}",
+      "effect": "+1 batch",
+      "max": "Maximum"
+    }
   }
 }

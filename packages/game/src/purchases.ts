@@ -44,7 +44,8 @@ export function applyPurchase(state: Draft, purchase: Purchase): void {
       state.anvilLevel += 1
       break
     case 'station':
-      state.stations.push({ weapon: null, batch: null })
+      // Même arme que le premier poste : un achat ne doit jamais sembler sans effet.
+      state.stations.push({ weapon: state.stations[0]?.weapon ?? null, batch: null })
       break
     default:
       state.employees[purchase.kind] = true

@@ -11,18 +11,21 @@ type UpgradeRowProps = {
   name: string
   /** Remplace le nom s'il doit être un bouton. */
   title?: ReactNode
-  level: number
-  /** Effet du prochain niveau, affiché avant l'achat. */
-  gain: ReactNode
+  /** Sous le nom : le niveau, et l'effet du suivant avant l'achat. */
+  stats?: ReactNode
   purchase: Purchase
+  /** Pour les lecteurs d'écran, qui ne voient pas la ligne. */
+  buyLabel?: string
+  /** Remplace le bouton quand il n'y a plus rien à acheter. */
+  soldOut?: string
   children?: ReactNode
 }
 
 export function UpgradeRow(props: UpgradeRowProps) {
-  const { sprite, name, title = name, level, gain, purchase, children } = props
+  const { sprite, name, title = name, stats, purchase, buyLabel, soldOut, children } = props
   const { t } = useTranslation()
-  const cost = useGame((game) => purchaseCost(game, purchase) ?? 0)
-  const affordable = useGame((game) => game.coins >= cost)
+  const cost = useGame((game) => purchaseCost(game, purchase))
+  const affordable = useGame((game) => cost !== null && game.coins >= cost)
   return (
     <li className={styles.row}>
       <div className={styles.slot}>
@@ -30,26 +33,32 @@ export function UpgradeRow(props: UpgradeRowProps) {
       </div>
       <div className={styles.details}>
         <h2>{title}</h2>
-        <p className={styles.stats}>
-          <span className={styles.level}>{t('row.level', { value: level })}</span>
-          {gain}
-        </p>
+        {stats && <p className={styles.stats}>{stats}</p>}
       </div>
-      <button
-        type="button"
-        className={styles.buy}
-        disabled={!affordable}
-        onClick={() => dispatch({ type: 'buy', purchase })}
-      >
-        <span className="sr-only">{t('row.upgrade', { name })}</span>
-        <Sprite name="ui_coin" />
-        <span className={cost < 10_000 ? undefined : styles.long}>
-          {t('price', { value: cost })}
-        </span>
-      </button>
+      {cost === null ? (
+        <p className={styles.soldOut}>{soldOut}</p>
+      ) : (
+        <button
+          type="button"
+          className={styles.buy}
+          disabled={!affordable}
+          onClick={() => dispatch({ type: 'buy', purchase })}
+        >
+          <span className="sr-only">{buyLabel ?? t('row.upgrade', { name })}</span>
+          <Sprite name="ui_coin" />
+          <span className={cost < 10_000 ? undefined : styles.long}>
+            {t('price', { value: cost })}
+          </span>
+        </button>
+      )}
       {children}
     </li>
   )
+}
+
+export function Level({ value }: { value: number }) {
+  const { t } = useTranslation()
+  return <span className={styles.level}>{t('row.level', { value })}</span>
 }
 
 export function LockedRow({ name, unlockAt }: { name: string; unlockAt: number }) {

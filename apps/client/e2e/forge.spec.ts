@@ -1,5 +1,5 @@
 import { expect, type Page, test } from '@playwright/test'
-import { mines, openGame } from './save.ts'
+import { mines, openGame, pixelFontLoaded } from './save.ts'
 
 test.use({ locale: 'fr-FR' })
 
@@ -113,6 +113,7 @@ test('large numbers stay inside their panel', async ({ page }) => {
     anvilLevel: 24,
   })
   await expect(page.getByRole('heading', { name: 'Épée' })).toBeVisible()
+  await pixelFontLoaded(page)
   const problems = await page.evaluate(() => {
     const textBox = (element: Element) => {
       const range = document.createRange()

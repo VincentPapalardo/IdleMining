@@ -56,5 +56,29 @@
     "sell_one": "Vendre {{count, short}} arme",
     "sell_other": "Vendre {{count, short}} armes",
     "progress": "Fournée en cours"
+  },
+  "shop": {
+    "hire": "Engager : {{name}}",
+    "hired": "Engagé",
+    "needMines": "Tes mines ne suivent pas encore",
+    "seller": {
+      "name": "Vendeur",
+      "effect": "Vend tes armes, même en ton absence"
+    },
+    "apprentice": {
+      "name": "Apprenti",
+      "effect": "Relance la forge, même en ton absence"
+    },
+    "anvil": {
+      "name": "Enclume",
+      "gain": "+1 arme",
+      "effect": "à chaque fournée"
+    },
+    "station": {
+      "name": "Poste",
+      "owned": "{{owned}} sur {{max}}",
+      "effect": "+1 fournée",
+      "max": "Maximum"
+    }
   }
 }

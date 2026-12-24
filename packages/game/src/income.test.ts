@@ -61,6 +61,15 @@ test.each([1, 24])('the gain of mastery level %i + 1 is what the purchase adds',
   )
 })
 
+test.each(['anvil', 'station'] as const)('buying one more %s adds the announced income', (kind) => {
+  const state = { ...automated([50, 100, 90], ['sword'], 2), coins: 1e9 }
+  const after = applyAction(state, { type: 'buy', purchase: { kind } })
+  expect(purchaseGain(state, { kind })).toBeGreaterThan(0)
+  expect(incomePerSecond(after)).toBeCloseTo(incomePerSecond(state) + purchaseGain(state, { kind }))
+  const ratio = incomePerSecond(after) / earned(after)
+  expect(Math.abs(ratio - 1)).toBeLessThan(0.03)
+})
+
 test('only the mine that slows the forge down adds income', () => {
   const state = automated([20, 40, 3], ['sword'], 4)
   const gain = (purchase: Purchase) => purchaseGain(state, purchase)

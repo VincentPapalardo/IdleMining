@@ -10,7 +10,7 @@ import { useTranslation } from 'react-i18next'
 import { useGame } from '../../game/index.ts'
 import { MaterialCards } from '../../ui/MaterialCards.tsx'
 import panels from '../../ui/panels.module.css'
-import { LockedRow, UpgradeRow } from '../../ui/UpgradeRow.tsx'
+import { Level, LockedRow, UpgradeRow } from '../../ui/UpgradeRow.tsx'
 import { useVisible } from '../../ui/useVisible.ts'
 
 export function MineScreen() {
@@ -43,8 +43,12 @@ function MineRow({ id }: { id: MaterialId }) {
     <UpgradeRow
       sprite={`mine_${id}`}
       name={t(`material.${id}`)}
-      level={level}
-      gain={<span>{t('row.gain', { value: added })}</span>}
+      stats={
+        <>
+          <Level value={level} />
+          <span>{t('row.gain', { value: added })}</span>
+        </>
+      }
       purchase={purchase}
     >
       <p className={panels.note}>

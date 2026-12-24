@@ -32,6 +32,7 @@ Prix fixe, multiplié par la maîtrise et la qualité. Une fournée produit auta
 
 - Choisir une autre arme sur un poste n'annule pas la fournée en cours : le choix vaut pour la suivante.
 - Sans vendeur, un seul bouton vend tout le stock d'un coup.
+- Un poste qu'on vient d'acheter reçoit la même arme que le premier.
 
 | Arme | id | Matériaux par arme | Durée | Prix de base | Débloquée à | Phase |
 |---|---|---|---|---|---|---|

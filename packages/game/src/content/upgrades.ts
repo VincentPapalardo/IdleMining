@@ -8,4 +8,5 @@ export const MASTERY = { priceFactor: 15, costGrowth: 1.17 }
 export const ANVIL = { baseCost: 400, costGrowth: 1.9 }
 /** Le premier poste est offert : ces coûts sont ceux des postes 2, 3, 4 et 5. */
 export const EXTRA_STATION_COSTS = [25_000, 5e6, 5e9, 1e13]
+export const MAX_STATIONS = EXTRA_STATION_COSTS.length + 1
 export const EMPLOYEE_COSTS = { seller: 120, apprentice: 300 }
