@@ -1,0 +1,154 @@
+/* Les ombres nettes dessinent un bord d'un pixel de sprite dont les quatre coins sont cassés. */
+.material,
+.row,
+.buy {
+  --edge: var(--ink);
+  margin: var(--px);
+  border-top: var(--px) solid var(--panel-top);
+  background: var(--panel);
+  box-shadow:
+    0 calc(-1 * var(--px)) var(--edge),
+    0 var(--px) var(--edge),
+    calc(-1 * var(--px)) 0 var(--edge),
+    var(--px) 0 var(--edge);
+}
+
+.materials {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: calc(2 * var(--px));
+  padding: calc(3 * var(--px)) calc(4 * var(--px));
+}
+
+.material {
+  position: relative;
+  display: grid;
+  align-content: start;
+  justify-items: end;
+  box-sizing: border-box;
+  width: calc(100% - 2 * var(--px));
+  height: calc(35 * var(--px));
+  padding: 2px calc(2 * var(--px)) 0 0;
+}
+
+.material > :first-child {
+  position: absolute;
+  top: 0;
+  left: calc(-2 * var(--px));
+}
+
+/* Un long nombre passe devant le dessin s'il en touche le bord. */
+.material > :not(:first-child, :global(.sr-only)) {
+  position: relative;
+}
+
+/* Nombre abrégé, trop long en grande taille. */
+.long {
+  font-size: var(--text-small);
+  line-height: calc(18 * var(--px));
+}
+
+.rate {
+  margin-top: -2px;
+  color: var(--muted);
+  font-size: var(--text-small);
+}
+
+/* Débit abrégé : il va jusqu'au bord du panneau, pour laisser voir le dessin. */
+.wide {
+  margin-right: calc(-2 * var(--px));
+}
+
+.rows {
+  display: grid;
+  gap: calc(2 * var(--px));
+  padding: 0 calc(4 * var(--px)) calc(2 * var(--px));
+}
+
+.row {
+  position: relative;
+  display: grid;
+  grid-template: calc(33 * var(--px)) / auto minmax(0, 1fr) auto;
+  align-items: center;
+}
+
+.slot {
+  align-self: flex-start;
+  margin-left: var(--px);
+  padding: 0 var(--px);
+  background: var(--ground);
+}
+
+.details {
+  align-self: flex-start;
+  padding-left: calc(5 * var(--px));
+}
+
+.stats {
+  display: flex;
+  gap: calc(2 * var(--px));
+  margin-top: -4px;
+  font-size: var(--text-small);
+  white-space: nowrap;
+}
+
+.level {
+  min-width: calc(32 * var(--px));
+  color: var(--muted);
+}
+
+.gain {
+  color: var(--gain);
+}
+
+.buy {
+  --edge: var(--buy-border);
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: calc(2 * var(--px));
+  width: calc(51 * var(--px));
+  height: calc(20 * var(--px));
+  margin-right: calc(4 * var(--px));
+  border-top-color: var(--buy-top);
+  background: var(--buy);
+  color: var(--ink);
+}
+
+/* Zone tactile d'au moins 44 px, plus haute que le bouton dessiné. */
+.buy::after {
+  position: absolute;
+  inset: -4px;
+  content: "";
+}
+
+.buy:disabled {
+  --edge: var(--ink);
+  border-top-color: var(--panel);
+  background: var(--ground);
+  color: var(--muted);
+}
+
+/* Le bouton réagit au doigt en s'enfonçant d'un pixel de sprite. */
+.material:active:enabled,
+.buy:active:enabled {
+  transform: translateY(var(--px));
+}
+
+.buyWide {
+  width: calc(100% - 10 * var(--px));
+  height: calc(22 * var(--px));
+  margin: 0 calc(5 * var(--px)) calc(4 * var(--px));
+  font-size: var(--text-small);
+}
+
+/* Deuxième ligne d'un panneau, sur toute sa largeur. */
+.note {
+  display: flex;
+  grid-column: 1 / -1;
+  justify-content: space-between;
+  padding: 0 calc(4 * var(--px)) calc(5 * var(--px));
+  color: var(--muted);
+  font-size: var(--text-small);
+}
