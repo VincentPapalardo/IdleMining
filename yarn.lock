@@ -155,12 +155,20 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@fontsource/jersey-10@npm:^5.0.0":
+  version: 5.3.1
+  resolution: "@fontsource/jersey-10@npm:5.3.1"
+  checksum: 10c0/1852713b349013ba5f63653adf148ec1d95155b0207382cb0c1b8918a66caa55396c3b00b796799a1617438c2eec07d09db77538dc93805129ffa45524987b09
+  languageName: node
+  linkType: hard
+
 "@forge/client@workspace:apps/client":
   version: 0.0.0-use.local
   resolution: "@forge/client@workspace:apps/client"
   dependencies:
     "@capacitor/cli": "npm:^9.2.0"
     "@capacitor/core": "npm:^9.2.0"
+    "@fontsource/jersey-10": "npm:^5.0.0"
     "@types/react": "npm:^19.3.0"
     "@types/react-dom": "npm:^19.3.0"
     "@vitejs/plugin-react": "npm:^6.0.0"

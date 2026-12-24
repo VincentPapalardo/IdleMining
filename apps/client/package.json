@@ -4,6 +4,7 @@
   "type": "module",
   "dependencies": {
     "@capacitor/core": "^9.2.0",
+    "@fontsource/jersey-10": "^5.0.0",
     "i18next": "^27.0.0",
     "react": "^19.3.0",
     "react-dom": "^19.3.0",

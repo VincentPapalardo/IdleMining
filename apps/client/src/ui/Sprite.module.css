@@ -1,4 +1,10 @@
 .sprite {
-  display: inline-block;
+  display: block;
+  flex: none;
+  width: calc(var(--width) * var(--px));
+  height: calc(var(--height) * var(--px));
+  background-image: url("../generated/sprites.png");
+  background-position: var(--offset);
+  background-size: calc(var(--sheet-width) * var(--px)) auto;
   image-rendering: pixelated;
 }

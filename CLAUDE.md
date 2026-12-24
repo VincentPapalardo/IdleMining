@@ -38,7 +38,7 @@ packages/game/      règles du jeu en TypeScript pur, partagées client et serve
 supabase/           migrations SQL, Edge Functions
 tools/sprites/      sources des sprites et générateur de planche
 tools/sim/          simulateur d'économie
-docs/               GAME_DESIGN.md
+docs/               GAME_DESIGN.md, ART_DIRECTION.md
 ```
 
 ## Commandes
@@ -51,7 +51,8 @@ yarn check          lint + typecheck + tests : doit passer avant chaque commit
 yarn test           Vitest
 yarn test:e2e       Playwright, Chromium et WebKit
 yarn build          build web
-yarn sprites        régénère la planche et son index typé
+yarn sprites        assemble la planche et son index typé
+yarn sprites:check  contrôle les PNG selon ART_DIRECTION.md
 yarn sim            simule la progression et vérifie les bornes d'équilibrage
 yarn build:server   bundle packages/game vers supabase/functions/_shared/
 yarn cap:sync       build web + cap sync
@@ -104,9 +105,9 @@ Le client et le serveur exécutent le même code et doivent obtenir le même ré
 
 ## Sprites et son
 
-- 32 × 32, palette commune de 32 couleurs maximum dans `tools/sprites/palette.json`.
-- Un sprite est une grille de texte de 32 lignes par 32 caractères. `yarn sprites` assemble la planche PNG et génère les types.
-- Un PNG placé dans `tools/sprites/overrides/` remplace la grille du même nom. N'écrase et ne régénère jamais un override : c'est une correction manuelle.
+- `docs/ART_DIRECTION.md` fait autorité sur tout visuel du jeu : sprites, décors, interface. Lis-le avant d'y toucher.
+- Les PNG de `tools/sprites/overrides/` sont la source des sprites. Chacun est déclaré dans `tools/sprites/sprites.json`. Ne les modifie, ne les régénère et ne les écrase jamais sans demande explicite.
+- `yarn sprites` assemble la planche et génère les types. `yarn sprites:check` contrôle les PNG et fait partie de `yarn check`.
 - Regarde toujours la planche générée, agrandie, avant de la proposer.
 - Ne reprends jamais un personnage, un logo ou l'apparence d'une arme issue d'un jeu, d'un film ou d'une série. Les légendaires viennent du folklore, avec un dessin original.
 - La musique est fournie par le développeur. Chaque asset externe a sa source et sa licence dans `CREDITS.md`.

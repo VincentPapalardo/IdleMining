@@ -1,11 +1,55 @@
 .app {
-  box-sizing: border-box;
+  display: grid;
+  grid-template: auto 1fr auto / minmax(0, 1fr);
   max-width: 480px;
   min-height: 100dvh;
   margin: 0 auto;
-  padding: 16px;
-  display: grid;
-  place-content: center;
-  justify-items: center;
-  text-align: center;
+}
+
+.header,
+.tabs {
+  position: sticky;
+  z-index: 1;
+  display: flex;
+  justify-content: space-between;
+  padding: 0 calc(6 * var(--px)) 0 calc(7 * var(--px));
+  background: var(--ink);
+}
+
+.header {
+  top: 0;
+  align-items: center;
+  height: calc(30 * var(--px));
+}
+
+.coins {
+  display: flex;
+  align-items: center;
+  gap: calc(3 * var(--px));
+}
+
+/* La police laisse plus de vide sous les chiffres qu'au-dessus. */
+.value {
+  padding-top: 6px;
+}
+
+.income {
+  color: var(--gain);
+}
+
+.tabs {
+  bottom: 0;
+  height: max(44px, calc(22 * var(--px)));
+}
+
+.tab {
+  padding: 0 calc(2 * var(--px)) 2px;
+  border-top: calc(2 * var(--px)) solid transparent;
+  color: var(--tab);
+  font-size: var(--text-small);
+}
+
+.tab[aria-current] {
+  border-color: var(--tab-active);
+  color: var(--gain);
 }

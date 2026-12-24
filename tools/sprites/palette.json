@@ -1,6 +1,110 @@
 {
-  "k": "#1a1c2c",
-  "d": "#3b4252",
-  "m": "#6b7588",
-  "l": "#a9b4c6"
+  "maxColors": 32,
+  "colors": [
+    "#39405a",
+    "#66708c",
+    "#9fb1c2",
+    "#eaf4ee",
+    "#2a2b3d",
+    "#3d2026",
+    "#69382c",
+    "#9a5c33",
+    "#cd8d48",
+    "#f0c47e",
+    "#8a4a34",
+    "#b8703f",
+    "#140d16",
+    "#b8502a",
+    "#dd9b6d",
+    "#4a3440",
+    "#6b6076",
+    "#978a98",
+    "#7c4018",
+    "#bd6e1e",
+    "#eda62f",
+    "#ffe07a",
+    "#a3271f",
+    "#e2521f",
+    "#ff9a3c",
+    "#f4cba0",
+    "#3f8a96",
+    "#86d6c8",
+    "#7a4f74",
+    "#a37392",
+    "#1c1722",
+    "#2f2838"
+  ],
+  "outline": ["#140d16", "#3d2026"],
+  "ember": "#ff9a3c",
+  "halo": "#86d6c8",
+  "ramps": {
+    "steel": {
+      "usage": "acier et argent",
+      "colors": ["#39405a", "#66708c", "#9fb1c2", "#eaf4ee"]
+    },
+    "iron": {
+      "usage": "fer forgé",
+      "colors": ["#2a2b3d", "#39405a", "#66708c", "#9fb1c2"]
+    },
+    "stone": {
+      "usage": "pierre",
+      "colors": ["#2a2b3d", "#39405a", "#6b6076", "#978a98"]
+    },
+    "coal": {
+      "usage": "charbon, métal noir",
+      "colors": ["#140d16", "#2a2b3d", "#39405a", "#66708c"]
+    },
+    "wood": {
+      "usage": "bois",
+      "colors": ["#3d2026", "#69382c", "#9a5c33", "#cd8d48"]
+    },
+    "woodend": {
+      "usage": "bois clair, papier, corne",
+      "colors": ["#69382c", "#9a5c33", "#cd8d48", "#f0c47e"]
+    },
+    "leather": {
+      "usage": "cuir",
+      "colors": ["#3d2026", "#69382c", "#8a4a34", "#b8703f"]
+    },
+    "rust": {
+      "usage": "rouille, minerai de fer",
+      "colors": ["#69382c", "#b8703f", "#b8502a", "#dd9b6d"]
+    },
+    "brick": {
+      "usage": "brique",
+      "colors": ["#2a2b3d", "#4a3440", "#69382c", "#8a4a34"]
+    },
+    "copper": {
+      "usage": "cuivre",
+      "colors": ["#69382c", "#b8502a", "#dd9b6d", "#f4cba0"]
+    },
+    "mithril": {
+      "usage": "mithril",
+      "colors": ["#39405a", "#3f8a96", "#86d6c8", "#eaf4ee"]
+    },
+    "gold": {
+      "usage": "or, laiton",
+      "colors": ["#7c4018", "#bd6e1e", "#eda62f", "#ffe07a"]
+    },
+    "fire": {
+      "usage": "feu, métal chaud, rouge",
+      "colors": ["#a3271f", "#e2521f", "#ff9a3c", "#ffe07a"]
+    },
+    "skin": {
+      "usage": "peau",
+      "colors": ["#69382c", "#b8703f", "#dd9b6d", "#f4cba0"]
+    },
+    "hair": {
+      "usage": "barbe et cheveux",
+      "colors": ["#3d2026", "#7c4018", "#b8502a", "#e2521f"]
+    },
+    "cloth": {
+      "usage": "tissu violet",
+      "colors": ["#2a2b3d", "#4a3440", "#7a4f74", "#a37392"]
+    },
+    "cloth2": {
+      "usage": "tissu sombre",
+      "colors": ["#140d16", "#2a2b3d", "#39405a", "#39405a"]
+    }
+  }
 }

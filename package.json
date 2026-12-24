@@ -14,11 +14,12 @@
   "scripts": {
     "postinstall": "git config core.hooksPath .githooks",
     "dev": "yarn workspace @forge/client vite",
-    "check": "biome ci . && tsc -p packages/game && tsc -p apps/client && tsc -p tools && yarn test",
+    "check": "biome ci . && yarn sprites:check && tsc -p packages/game && tsc -p apps/client && tsc -p tools && yarn test",
     "test": "vitest run",
     "test:e2e": "playwright test",
     "build": "yarn workspace @forge/client vite build",
     "sprites": "node tools/sprites/build.ts",
+    "sprites:check": "node tools/sprites/check.ts",
     "sim": "node tools/sim/main.ts",
     "build:server": "yarn workspace @forge/game vite build",
     "cap:sync": "yarn build && yarn workspace @forge/client cap sync"

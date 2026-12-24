@@ -1,6 +1,13 @@
 {
-  "app": {
-    "title": "Forge Idle",
-    "underConstruction": "La forge ouvre bientôt."
+  "number": "{{value, number}}",
+  "rate": "{{value, number}}/s",
+  "header": { "coins": "écus", "income": "+{{value, number}} écus/s" },
+  "tab": { "mine": "Mine", "forge": "Forge", "shop": "Boutique", "codex": "Registre" },
+  "material": { "wood": "Bois", "iron": "Fer", "coal": "Charbon" },
+  "weapon": { "dagger": "Dague", "axe": "Hache", "sword": "Épée" },
+  "forge": {
+    "level": "niv. {{value, number}}",
+    "gain": "+{{value, number}}/s",
+    "upgrade": "Améliorer : {{weapon}}"
   }
 }

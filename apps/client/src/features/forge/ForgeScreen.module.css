@@ -1,0 +1,106 @@
+/* Les ombres nettes dessinent un bord d'un pixel de sprite dont les quatre coins sont cassés. */
+.material,
+.weapon,
+.buy {
+  --edge: var(--ink);
+  margin: var(--px);
+  border-top: var(--px) solid var(--panel-top);
+  background: var(--panel);
+  box-shadow:
+    0 calc(-1 * var(--px)) var(--edge),
+    0 var(--px) var(--edge),
+    calc(-1 * var(--px)) 0 var(--edge),
+    var(--px) 0 var(--edge);
+}
+
+.materials {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: calc(2 * var(--px));
+  padding: calc(3 * var(--px)) calc(4 * var(--px));
+}
+
+.material {
+  position: relative;
+  display: grid;
+  align-content: start;
+  justify-items: end;
+  box-sizing: border-box;
+  height: calc(35 * var(--px));
+  padding: 2px calc(2 * var(--px)) 0 0;
+}
+
+.material > :first-child {
+  position: absolute;
+  top: 0;
+  left: calc(-2 * var(--px));
+}
+
+.rate {
+  margin-top: -2px;
+  color: var(--muted);
+  font-size: var(--text-small);
+}
+
+.weapons {
+  display: grid;
+  gap: calc(2 * var(--px));
+  padding: 0 calc(4 * var(--px)) calc(2 * var(--px));
+}
+
+.weapon {
+  display: flex;
+  align-items: center;
+  height: calc(33 * var(--px));
+}
+
+.slot {
+  align-self: flex-start;
+  margin-left: var(--px);
+  padding: 0 var(--px);
+  background: var(--ground);
+}
+
+.details {
+  align-self: flex-start;
+  flex: 1;
+  padding-left: calc(5 * var(--px));
+}
+
+.stats {
+  display: flex;
+  gap: calc(2 * var(--px));
+  margin-top: -4px;
+  font-size: var(--text-small);
+}
+
+.level {
+  min-width: calc(32 * var(--px));
+  color: var(--muted);
+}
+
+.gain {
+  color: var(--gain);
+}
+
+.buy {
+  --edge: var(--buy-border);
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: calc(2 * var(--px));
+  width: calc(51 * var(--px));
+  height: calc(20 * var(--px));
+  margin-right: calc(4 * var(--px));
+  border-top-color: var(--buy-top);
+  background: var(--buy);
+  color: var(--ink);
+}
+
+/* Zone tactile d'au moins 44 px, plus haute que le bouton dessiné. */
+.buy::after {
+  position: absolute;
+  inset: -4px;
+  content: "";
+}
