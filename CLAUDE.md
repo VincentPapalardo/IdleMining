@@ -4,7 +4,7 @@ Jeu idle en pixel art : le joueur récolte des matériaux, forge des armes et le
 
 Le contenu du jeu (chiffres, armes, légendaires, mode second écran, décisions ouvertes) est dans `docs/GAME_DESIGN.md`. Lis-le avant toute tâche de gameplay, d'équilibrage, de sprites ou de monétisation.
 
-**Phase en cours : 0** (mets cette ligne à jour dans la PR qui termine une phase).
+**Phase en cours : 1** (mets cette ligne à jour dans la PR qui termine une phase).
 
 ## Priorités, dans l'ordre en cas de conflit
 
